@@ -1,0 +1,497 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05070c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><title>WORLD DOMINATION: NEW ERA</title><style>
+:root{--p:#0b121e;--l:#1b2a40;--r:#d3202b;--g:#e7b64a;--t:#dfe8f5}
+*{box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--t)}
+#app{position:fixed;left:0;top:0;background:#04070d;overflow:hidden;transform-origin:0 0;direction:ltr}
+#cv{position:absolute;inset:0}
+#top{position:absolute;left:0;right:0;top:0;height:44px;background:linear-gradient(#0d1522,#080d16);border-bottom:1px solid #2a3b55;display:flex;align-items:center;gap:6px;padding:0 6px;direction:rtl;overflow:hidden;z-index:5;font-size:12px;white-space:nowrap}
+#top .i{display:flex;align-items:center;gap:3px;padding:3px 7px;background:#121c2c;border:1px solid #243650;border-radius:6px}
+button{font:inherit;color:var(--t);background:#16233a;border:1px solid #2c4263;border-radius:7px;padding:6px 8px;cursor:pointer}
+button:active{background:#25395c}button.r{background:#a81a24;border-color:#e0353f}button.g{border-color:var(--g);color:var(--g)}
+#play{width:34px;height:34px;border-radius:50%;background:var(--r);border:0;padding:0}
+.sp{display:inline-block;width:6px;height:16px;margin:0 1px;background:#2a3850;border-radius:2px}.sp.on{background:var(--g)}
+#side{position:absolute;left:0;top:44px;bottom:0;width:54px;background:#0a101bee;border-right:1px solid #2a3b55;overflow-y:auto;z-index:4;display:flex;flex-direction:column}
+#side div{padding:7px 0;text-align:center;font-size:10px;border-bottom:1px solid #16233a;direction:rtl}#side div b{display:block;font-size:19px;font-weight:400}
+#side div.on{background:#1d2f4d;color:var(--g)}
+#rp{position:absolute;right:0;top:44px;bottom:0;width:min(310px,44%);background:#0a101bf2;border-left:1px solid #2a3b55;z-index:4;overflow-y:auto;padding:8px;direction:rtl;font-size:12px;transition:transform .25s}
+#rp.h{transform:translateX(100%)}#rp h3{margin:2px 0 8px;color:var(--g);font-size:14px}
+#rp .b{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}#rp .b button{padding:9px 4px}
+#rp .k{display:flex;justify-content:space-between;padding:4px 2px;border-bottom:1px solid #16233a}
+#tg{position:absolute;top:56px;right:8px;z-index:6;padding:4px 9px}
+#cap{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:8;background:#000d;border-right:5px solid var(--r);padding:8px 18px;font-size:clamp(15px,3.2vw,24px);font-weight:700;direction:rtl;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;max-width:80%;overflow:hidden}#cap.on{opacity:1}
+#ctl{position:absolute;left:62px;bottom:34px;display:flex;gap:6px;z-index:4}#ctl button{width:42px;height:42px;font-size:18px}
+#news{position:absolute;left:62px;bottom:4px;max-width:55%;z-index:4;direction:rtl;font-size:11px;background:#000a;border-radius:6px;padding:4px 8px;line-height:1.6;pointer-events:none}
+#ov{position:absolute;inset:0;z-index:20;background:radial-gradient(circle at 50% 40%,#3a0a10,#05070c 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;direction:rtl;text-align:center}
+#ov h1{margin:0;font-size:clamp(24px,5vw,46px);letter-spacing:3px;direction:ltr;text-shadow:0 0 25px #f33}#ov h1 i{color:var(--r);font-style:normal}
+#ov button{min-width:220px;padding:12px;font-size:16px}
+.tag{position:absolute;top:50px;left:62px;z-index:5;font-size:11px;padding:3px 8px;border-radius:10px;background:#000a;direction:rtl}
+input[type=range]{width:100%}
+#rp,#side{backdrop-filter:blur(8px)}#rp{background:linear-gradient(160deg,#0c1626ee,#070c14f2);box-shadow:-8px 0 30px #000a}
+button{background:linear-gradient(#1e3050,#121d30);box-shadow:inset 0 1px #ffffff18}button.r{background:linear-gradient(#c8222d,#7d1219);box-shadow:0 0 14px #d3202b88}
+#top{box-shadow:0 4px 20px #000b;border-bottom:1px solid #e7b64a55}#side div.on{box-shadow:inset 3px 0 var(--g)}
+#obj{position:absolute;top:76px;left:62px;z-index:5;font-size:11px;padding:3px 9px;border-radius:10px;background:#000a;border:1px solid #e7b64a55;direction:rtl}
+#mm{position:absolute;left:62px;bottom:86px;z-index:4;width:150px;height:75px;border:1px solid #e7b64a99;border-radius:6px;box-shadow:0 0 14px #000a;opacity:.92}
+#ev{position:absolute;inset:0;z-index:15;background:#000b;display:none;align-items:center;justify-content:center;direction:rtl}
+#ev .card{width:min(440px,88%);background:linear-gradient(160deg,#16233a,#0a111d);border:1px solid var(--g);border-radius:12px;padding:16px;box-shadow:0 0 40px #e7b64a44;text-align:center}
+#ev h2{margin:0 0 8px;color:var(--g);font-size:18px}#ev p{margin:0 0 12px;line-height:1.9;font-size:13px}#evo{display:flex;gap:8px;flex-direction:column}#evo button{padding:11px}
+#toast{position:absolute;top:112px;left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:8px;align-items:center;background:linear-gradient(#10203a,#0a1424);border:1px solid #2c4a7a;border-radius:10px;padding:7px 12px;font-size:12px;direction:rtl;opacity:0;transition:opacity .3s;pointer-events:none;max-width:70%}#toast.on{opacity:1}#toast b{display:inline-block;min-width:20px;height:20px;border-radius:50%;background:#d3202b;text-align:center;line-height:20px}
+#top .i{padding:3px 5px}
+#rp h3{text-shadow:0 0 10px #e7b64a66;border-bottom:1px solid #e7b64a33;padding-bottom:5px}
+#rp .k:hover{background:#ffffff08}button{transition:transform .08s,box-shadow .2s}button:active{transform:scale(.96)}
+button.r{animation:glow 2.4s infinite}@keyframes glow{50%{box-shadow:0 0 22px #ff3b4a99}}
+#rp::-webkit-scrollbar,#side::-webkit-scrollbar{width:4px}#rp::-webkit-scrollbar-thumb,#side::-webkit-scrollbar-thumb{background:#2c4263;border-radius:3px}
+#top{background:linear-gradient(#0f1a2c,#080d16)}#obj,#net{backdrop-filter:blur(6px)}
+#rp button{min-height:38px;line-height:1.25;white-space:normal;transition:none}#rp button:hover{filter:brightness(1.12)}#rp .k{min-height:26px}
+</style></head><body><div id="app">
+<canvas id="cv"></canvas>
+<div id="top"><button id="mn">☰</button><button id="snd">🔊</button><button id="play">▶</button><span id="sps"></span>
+<span class="i" id="dt"></span><button id="inb">📩</button><span class="i" id="oil"></span><span class="i" id="stb"></span><span class="i" id="pop"></span><span class="i" id="enr"></span><span class="i" id="fdr"></span><span class="i" id="mon"></span><span class="i" id="inc"></span><span class="i" id="cn" style="margin-right:auto;color:var(--g)">ایران</span></div>
+<div id="side"></div><div id="rp"></div><button id="tg">❯</button>
+<div class="tag" id="net">⏳ ...</div>
+<div id="ctl"><button id="hm">⌂</button><button id="cm">🎬</button><button id="g3b" style="font-weight:700">3D</button><button id="zo">−</button><button id="zi">+</button><button id="ly" style="width:auto;font-size:12px;padding:0 10px">سیاسی</button></div>
+<div id="news"></div><div id="cap"></div><div id="toast"></div><div id="obj"></div><canvas id="mm" width="150" height="75"></canvas><div id="ev"><div class="card"><h2 id="evt"></h2><p id="evd"></p><div id="evo"></div></div></div>
+<div id="ov"><div style="font-size:12px;opacity:.7;letter-spacing:4px">GRAND STRATEGY</div><h1>WORLD DOMINATION<br><i>NEW ERA</i></h1><div style="opacity:.8">ایران · ۲۰۲۶ · نبرد برای نظم نوین جهان</div>
+<button class="r" id="st" disabled>▶ شروع بازی</button><button id="ct" disabled>ادامه بازی ذخیره‌شده</button><div id="ld" style="font-size:12px;opacity:.7">در حال بارگذاری نقشه...</div></div>
+</div><script>
+const $=s=>document.querySelector(s),mm=$('#mm'),app=$('#app'),cv=$('#cv'),cx=cv.getContext('2d');
+const SFX={};['boom','alarm','launch'].forEach(n=>{const a=new Audio('assets/'+n+'.wav');a.preload='auto';SFX[n]=a});
+function sfx(n){if(mute)return true;const a=SFX[n];if(!a||a.readyState<3)return false;try{const b=a.cloneNode();b.volume=.6;b.play().catch(()=>0)}catch(e){}return true}
+const PN={364:'ایران',368:'عراق',792:'ترکیه',682:'عربستان',586:'پاکستان',4:'افغانستان',643:'روسیه',156:'چین',356:'هند',840:'آمریکا',376:'اسرائیل',760:'سوریه',400:'اردن',784:'امارات',634:'قطر',512:'عمان',887:'یمن',818:'مصر',31:'آذربایجان',51:'ارمنستان',795:'ترکمنستان',398:'قزاقستان',860:'ازبکستان',804:'اوکراین',826:'بریتانیا',250:'فرانسه',276:'آلمان',392:'ژاپن',410:'کره جنوبی',408:'کره شمالی',414:'کویت',422:'لبنان',268:'گرجستان',76:'برزیل',124:'کانادا',36:'استرالیا',380:'ایتالیا',724:'اسپانیا',616:'لهستان',566:'نیجریه',710:'آفریقای جنوبی',484:'مکزیک',360:'اندونزی',704:'ویتنام',764:'تایلند',50:'بنگلادش',496:'مغولستان',762:'تاجیکستان',417:'قرقیزستان',231:'اتیوپی',434:'لیبی',729:'سودان',12:'الجزایر',504:'مراکش',788:'تونس'};
+const STAT={840:[900,95],156:[800,95],643:[350,85],356:[350,75],364:[130,50],376:[100,45],792:[150,50],682:[160,40],586:[90,45],818:[90,35],392:[300,40],276:[300,35],826:[250,35],250:[250,35],410:[150,40],408:[20,50],804:[60,45],368:[60,30]};
+const W=2000,H=1000,hash=n=>{let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const P2=(lo,la)=>[(lo+180)/360*W,(90-la)/180*H];
+let MOD={},lastK='',lastR=0,selK=null,lastP='',lastS='',L0=null,TT=null,CS=null,srcName='',cur=null,fc=0,cam=null,camOn=true,BF=[],FT=[],FL=0,LB=0,CL=[],selC=null,HX=null,C=[],S=null,M=0,sel=null,T='country',online=false,view={x:0,y:0,k:1},mode=0,U=[],FX=[],RG=[],SM=[],SH=0,Q=[],mute=false,rot=false,rp=true,run=false;
+const FB=[[364,'Iran',44,25,63,39.5],[368,'Iraq',39,29,48.5,37.3],[792,'Turkey',26,36,44.8,42],[682,'Saudi Arabia',35,16,55,32],[586,'Pakistan',61,24,77,37],[4,'Afghanistan',60.5,29.4,75,38.5],[795,'Turkmenistan',52,35.5,66.5,42.8],[31,'Azerbaijan',45,38.8,50,41.9],[760,'Syria',36,32.3,42.4,37.3],[818,'Egypt',25,22,35,31.6],[398,'Kazakhstan',50,41,87,55],[643,'Russia',30,50,180,75],[156,'China',74,20,135,50],[356,'India',68,8,89,35],[784,'UAE',51,22,56,26]];
+function topo(t){const [sx,sy]=t.transform.scale,[tx,ty]=t.transform.translate;
+const arcs=t.arcs.map(a=>{let x=0,y=0;return a.map(p=>{x+=p[0];y+=p[1];return[x*sx+tx,y*sy+ty]})});
+const ring=ix=>{let r=[];ix.forEach(i=>{let a=i<0?arcs[~i].slice().reverse():arcs[i];if(r.length)a=a.slice(1);r=r.concat(a)});return r};
+return t.objects.countries.geometries.map((g,n)=>{const ps=g.type=='Polygon'?[g.arcs]:g.arcs;
+return{id:g.id?+g.id:9000+n,name:g.properties.name,rings:ps.map(p=>p.map(ring)),arcs:new Set(ps.flat(2).map(i=>i<0?~i:i))}})}
+function init(F){const am={};
+C=F.map((f,i)=>{const p=new Path2D();let b=[1e9,1e9,-1e9,-1e9],best=null;
+f.rings.forEach(poly=>poly.forEach((r,ri)=>{r.forEach((q,j)=>{const[x,y]=P2(q[0],q[1]);j?p.lineTo(x,y):p.moveTo(x,y);b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)});p.closePath();if(!best||r.length>best.length)best=r}));
+let sx=0,sy=0;best.forEach(q=>{const[x,y]=P2(q[0],q[1]);sx+=x;sy+=y});
+f.arcs.forEach(a=>(am[a]=am[a]||[]).push(i));
+const h=hash(f.id),ov=(MOD.overrides||{})[f.id]||(f.custom?f.ov:null)||{},st=[ov.gdp??(STAT[f.id]||[15+h*70])[0],ov.army??(STAT[f.id]||[0,6+h*28])[1]];
+return{id:f.id,n:ov.name||PN[f.id]||f.name,ov,custom:!!f.custom,p,b,cx:sx/best.length,cy:sy/best.length,gdp:st[0],g0:st[0],a0:st[1],pop:ov.pop??Math.round(5+hash(f.id+9)*90),col:ov.color||`hsl(${Math.round(h*360)},55%,${38+Math.round(hash(f.id+3)*14)}%)`,nb:new Set(),arcs:f.arcs}});
+C.forEach((c,i)=>{if(online)c.arcs.forEach(a=>am[a].forEach(j=>{if(j!=i)c.nb.add(j)}));else C.forEach((d,j)=>{if(j!=i&&c.b[0]<=d.b[2]+3&&c.b[2]>=d.b[0]-3&&c.b[1]<=d.b[3]+3&&c.b[3]>=d.b[1]-3)c.nb.add(j)})});
+C.forEach((c,i)=>{if(c.custom)C.forEach((d,j)=>{if(j!=i&&c.b[0]<=d.b[2]+3&&c.b[2]>=d.b[0]-3&&c.b[1]<=d.b[3]+3&&c.b[3]>=d.b[1]-3){c.nb.add(j);d.nb.add(i)}})});M=C.findIndex(c=>c.id==364);initCities();ALLP=new Path2D();C.forEach(c=>ALLP.addPath(c.p));HEXP=null}
+function fresh(){const n=C.length;S={N:n,cl:CL.map(c=>c.lv),en:200,fd:200,ck:{},sanc:{},blk:{},tar:{},opec:0,d:0,money:600,tax:20,speed:0,oil:78,stab:68,tech:{},bld:{f:0,b:0,a:0,p:0,w:0,ad:0,ag:0},war:{},pact:{},trd:{},msl:0,bmb:0,units:{},cown:CL.map(c=>c.ci),q:5,oilTo:{},ltr:{},own:C.map((_,i)=>i),army:C.map(c=>Math.round(c.a0)),rel:C.map((c,i)=>Math.round(hash(i+5)*60-20)),news:['سال ۲۰۲۶ آغاز شد. ایران در انتظار فرمان شماست.']}}
+const own=i=>S.own[i],mine=i=>S.own[i]==M,alive=o=>S.own[o]==o;
+function cap(t){const e=$('#cap');e.textContent=t;e.className='on';clearTimeout(cap.t);cap.t=setTimeout(()=>e.className='',2800)}
+function boom(){if(mute)return;if(sfx('boom'))return;try{const a=window._ac=window._ac||new AudioContext(),n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*.7,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);n.buffer=b;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=500;const g=a.createGain();g.gain.value=.5;n.connect(f);f.connect(g);g.connect(a.destination);n.start()}catch(e){}}
+function news(t){if(/اعلان جنگ|افتاد|صلح|سقوط|بسته شد|بازگشایی|ائتلاف/.test(t))cap(t);if(/زلزله|سیل|اعتراض|قحطی|انرژی|آژیر|اعلان جنگ|حمله|سایبری|تنگه|تحریم|محاصره|ائتلاف|بسته شد/.test(t)){const e=$('#toast');e.innerHTML='<b>!</b><span>'+t+'</span>';e.className='on';clearTimeout(news.t);news.t=setTimeout(()=>e.className='',4200)}S.news.unshift(t);S.news.length=Math.min(S.news.length,30);upd()}
+function beep(f,d){if(mute)return;try{const a=window._ac=window._ac||new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.type='sawtooth';g.gain.value=.05;o.connect(g);g.connect(a.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.stop(a.currentTime+d)}catch(e){}}
+const RC=[[364,'تهران',51.4,35.7],[364,'رشت',49.6,37.3],[364,'ارومیه',45.07,37.55],[364,'زاهدان',60.86,29.5],[364,'قم',50.88,34.64],[364,'همدان',48.5,34.8],[364,'یزد',54.37,31.9],[364,'کرمانشاه',47.07,34.31],[364,'اراک',49.7,34.09],[364,'اردبیل',48.3,38.25],[364,'بوشهر',50.84,28.97],[364,'سنندج',47,35.31],[364,'زنجان',48.48,36.68],[364,'بیرجند',59.2,32.87],[364,'بجنورد',57.33,37.47],[364,'گرگان',54.43,36.84],[364,'ساری',53.06,36.56],[364,'سمنان',53.39,35.58],[364,'ایلام',46.42,33.64],[364,'خرم‌آباد',48.35,33.49],[364,'یاسوج',51.59,30.67],[364,'شهرکرد',50.86,32.33],[364,'قزوین',50,36.27],[364,'کرج',51,35.84],[364,'چابهار',60.64,25.29],[368,'اربیل',44,36.19],[368,'نجف',44.33,32],[792,'ازمیر',27.14,38.42],[792,'آدانا',35.32,37],[682,'دمام',50.1,26.43],[682,'مکه',39.83,21.42],[414,'کویت',47.98,29.37],[634,'دوحه',51.53,25.29],[512,'مسقط',58.4,23.59],[887,'صنعا',44.2,15.35],[784,'ابوظبی',54.37,24.47],[760,'حلب',37.16,36.2],[422,'بیروت',35.5,33.89],[400,'عمان',35.93,31.95],[376,'تل‌آویو',34.78,32.08],[818,'اسکندریه',29.92,31.2],[586,'لاهور',74.35,31.55],[4,'قندهار',65.7,31.6],[4,'هرات',62.2,34.35],[860,'تاشکند',69.24,41.3],[268,'تفلیس',44.8,41.7],[51,'ایروان',44.5,40.18],[398,'آلماتی',76.9,43.25],[643,'نووسیبیرسک',82.9,55],[643,'ولادی‌وستوک',131.9,43.1],[156,'گوانگژو',113.26,23.13],[156,'چنگدو',104.07,30.57],[156,'ووهان',114.3,30.6],[356,'کلکته',88.36,22.57],[356,'بنگلور',77.59,12.97],[356,'چنای',80.27,13.08],[392,'اوزاکا',135.5,34.7],[410,'سئول',126.98,37.57],[408,'پیونگ‌یانگ',125.75,39.02],[840,'شیکاگو',-87.63,41.88],[840,'هیوستون',-95.37,29.76],[840,'میامی',-80.19,25.76],[840,'سان‌فرانسیسکو',-122.42,37.77],[124,'اتاوا',-75.7,45.42],[124,'تورنتو',-79.38,43.65],[484,'مکزیکوسیتی',-99.13,19.43],[76,'برازیلیا',-47.9,-15.8],[76,'سائوپائولو',-46.63,-23.55],[76,'ریودوژانیرو',-43.2,-22.9],[32,'بوئنوس‌آیرس',-58.38,-34.6],[380,'رم',12.5,41.9],[724,'مادرید',-3.7,40.42],[616,'ورشو',21,52.23],[300,'آتن',23.73,37.98],[566,'لاگوس',3.39,6.52],[404,'نایروبی',36.82,-1.29],[710,'ژوهانسبورگ',28.05,-26.2],[231,'آدیس‌آبابا',38.75,9.03],[12,'الجزیره',3.06,36.75],[504,'رباط',-6.85,34.02],[434,'طرابلس',13.19,32.89],[36,'سیدنی',151.2,-33.87],[36,'کانبرا',149.13,-35.28],[360,'جاکارتا',106.85,-6.2],[764,'بانکوک',100.5,13.75],[704,'هانوی',105.85,21.03],[608,'مانیل',120.98,14.6],[364,'مشهد',59.6,36.3],[364,'اصفهان',51.7,32.65],[364,'شیراز',52.5,29.6],[364,'تبریز',46.3,38.1],[364,'اهواز',48.7,31.3],[364,'بندرعباس',56.3,27.2],[364,'کرمان',57.1,30.3],[368,'بغداد',44.4,33.3],[368,'موصل',43.1,36.3],[368,'بصره',47.8,30.5],[792,'آنکارا',32.9,39.9],[792,'استانبول',28.97,41],[682,'ریاض',46.7,24.7],[682,'جده',39.2,21.5],[784,'دبی',55.3,25.2],[586,'اسلام‌آباد',73,33.7],[586,'کراچی',67,24.9],[4,'کابل',69.2,34.5],[795,'عشق‌آباد',58.4,37.9],[31,'باکو',49.9,40.4],[760,'دمشق',36.3,33.5],[818,'قاهره',31.2,30],[643,'مسکو',37.6,55.75],[643,'سن‌پترزبورگ',30.3,59.9],[156,'پکن',116.4,39.9],[156,'شانگهای',121.5,31.2],[356,'دهلی',77.2,28.6],[356,'بمبئی',72.9,19.1],[840,'واشنگتن',-77,38.9],[840,'نیویورک',-74,40.7],[840,'لس‌آنجلس',-118.2,34],[376,'اورشلیم',35.2,31.8],[392,'توکیو',139.7,35.7],[826,'لندن',-.1,51.5],[250,'پاریس',2.35,48.85],[276,'برلین',13.4,52.5],[398,'آستانه',71.4,51.2],[804,'کیف',30.5,50.45]];
+function initCities(){CL=[];cx.setTransform(1,0,0,1,0,0);const cnt={};
+RC.forEach(r=>{const ci=C.findIndex(c=>c.id==r[0]);if(ci<0)return;const[x,y]=P2(r[2],r[3]);CL.push({n:r[1],x,y,ci,lv:1+Math.floor(hash(r[2]*7)*3)});cnt[ci]=(cnt[ci]||0)+1});
+C.forEach((c,i)=>{const need=Math.min(3,Math.round(Math.sqrt((c.b[2]-c.b[0])*(c.b[3]-c.b[1]))/28))-(cnt[i]||0);let got=0;for(let t=0;t<60&&got<need;t++){const x=c.b[0]+hash(i*31+t)*(c.b[2]-c.b[0]),y=c.b[1]+hash(i*17+t+.5)*(c.b[3]-c.b[1]);if(cx.isPointInPath(c.p,x,y)){CL.push({n:'شهر '+(CL.length+1).toLocaleString('fa-IR'),x,y,ci:i,lv:1});got++}}})}
+const CK=[['hormuz','تنگهٔ هرمز',56.5,26.5,[364,512,784],70],['bab','باب‌المندب',43.3,12.6,[887,232,262],25],['suez','کانال سوئز',32.5,30,[818],20],['malacca','تنگهٔ مالاکا',101,2.5,[360,458,702],40],['bos','تنگهٔ بسفر',29.05,41.1,[792],10],['pan','کانال پاناما',-79.7,9.1,[591],10],['gib','تنگهٔ جبل‌الطارق',-5.6,36,[724,504],15]];
+const spk=()=>CK.reduce((s,c)=>s+(((S&&S.ck)||{})[c[0]]?c[5]*CFG.econ.oilSpike:0),0)+(S&&S.opec>0?35:0),ckN=()=>Object.keys((S&&S.ck)||{}).filter(k=>S.ck[k]).length;
+const LN=[[[50.5,27.5],[56.5,26.5],[60,23],[52,13],[43.3,12.6],[40,18],[34,27],[32.5,30],[30,33],[15,36],[-5.6,36],[-9,38],[-10,45]],[[56.5,26.5],[62,22],[72,10],[80,6],[95,5],[101,2.5],[104,1],[110,8],[121,20],[125,30],[140,35]],[[33,44],[29.05,41.1],[24,38],[15,36]],[[-70,15],[-79.7,9.1],[-85,5],[-100,15],[-125,35]]];
+const LC=[[[1,'hormuz'],[4,'bab'],[7,'suez'],[10,'gib']],[[0,'hormuz'],[5,'malacca']],[[1,'bos']],[[1,'pan']]];let LNP=null,SHP=null;
+function shipsDraw(dt,k){if(!LNP){LNP=LN.map(l=>{const pts=l.map(q=>P2(q[0],q[1])),cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const tot=cum[cum.length-1];return{pts,tot,fr:cum.map(c=>c/tot)}});SHP=[];const lw=[0,0,0,1,1,1,2,3];for(let i=0;i<40;i++)SHP.push({l:lw[i%8],p:hash(i+9),d:hash(i+3)>.5?1:-1,s:.004+hash(i+5)*.004})}
+if(k>=1.1){cx.save();cx.strokeStyle='rgba(120,200,255,.2)';cx.setLineDash([6/k,6/k]);cx.lineWidth=1/k;LNP.forEach(L=>{cx.beginPath();L.pts.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));cx.stroke()});cx.restore()}
+if(k<.9)return;SHP.forEach(sh=>{const L=LNP[sh.l];let np=sh.p+sh.d*sh.s*dt/L.tot,bl=false;LC[sh.l].forEach(([ix,key])=>{if(S&&S.ck[key]){const cf=L.fr[ix];if(sh.d>0&&sh.p<=cf&&np>cf-.012){np=Math.min(np,cf-.012);bl=true}if(sh.d<0&&sh.p>=cf&&np<cf+.012){np=Math.max(np,cf+.012);bl=true}}});if(np>1)np=0;if(np<0)np=1;sh.p=np;let i=0;while(i<L.fr.length-2&&np>L.fr[i+1])i++;const f=(np-L.fr[i])/(L.fr[i+1]-L.fr[i]||1),a=L.pts[i],b=L.pts[i+1],x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f,ang=Math.atan2(b[1]-a[1],b[0]-a[0])+(sh.d<0?Math.PI:0);
+cx.save();cx.translate(x,y);cx.rotate(ang);cx.scale(1/k,1/k);cx.fillStyle=bl?(Math.sin(performance.now()/150)>0?'#ff3030':'#ff9090'):sh.l<2?'#ffb347':'#dfe8f5';cx.strokeStyle='#000';cx.lineWidth=1;cx.beginPath();cx.moveTo(7,0);cx.lineTo(-5,3.5);cx.lineTo(-5,-3.5);cx.closePath();cx.fill();cx.stroke();cx.restore()})}
+const DEF_ECON={oilSpike:1,sanctionBite:.015,blockadeBite:.03,chokeBite:.012,chokeIncomeTax:.08,coalitionAt:.18,chokeRetaliation:.2,chokeWarChance:.05,aiWarChance:.08};
+let CFG={econ:{...DEF_ECON}};
+let ALLP=null,HEXP=null,GRN=null;
+// ---- لایهٔ سه‌بعدی WebGL برای برج‌های شهر ----
+let G3ON=true,g3c=null,gl=null,g3p=null,g3b=null,g3ok=false;
+function init3D(){try{g3c=document.createElement('canvas');g3c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1';app.appendChild(g3c);
+ gl=g3c.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});if(!gl){G3ON=false;$('#g3b').style.opacity=.4;return}
+ const vs=`attribute vec3 p;attribute vec3 n;attribute vec2 uv;attribute vec4 cc;uniform vec2 res;varying vec3 vn;varying vec2 vuv;varying vec4 vc;
+ void main(){vn=n;vuv=uv;vc=cc;gl_Position=vec4(p.x/res.x*2.0-1.0,1.0-p.y/res.y*2.0,p.z,1.0);}`;
+ const fs=`precision mediump float;varying vec3 vn;varying vec2 vuv;varying vec4 vc;
+ void main(){vec3 L=normalize(vec3(-.45,.7,.55));float d=max(dot(normalize(vn),L),0.0);
+  vec3 col=vc.rgb*(.38+.62*d);
+  float up=step(.5,vn.z);
+  vec2 g=fract(vuv/vec2(3.4,4.6));float win=step(.3,g.x)*step(.3,g.y);
+  float rnd=fract(sin(floor(vuv.x/3.4)*12.9898+floor(vuv.y/4.6)*78.233)*43758.5453);
+  float lit=step(.42,rnd)*vc.a;
+  col=mix(col,vec3(1.0,.84,.42),win*lit*(1.0-up));
+  col=mix(col,vc.rgb*1.35,up*.25);
+  gl_FragColor=vec4(col,1.0);}`;
+ const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+ g3p=gl.createProgram();gl.attachShader(g3p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(g3p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(g3p);
+ if(!gl.getProgramParameter(g3p,gl.LINK_STATUS))throw gl.getProgramInfoLog(g3p);
+ g3b=gl.createBuffer();gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);g3ok=true;
+ $('#g3b').onclick=()=>{G3ON=!G3ON;$('#g3b').style.opacity=G3ON?1:.45}
+ }catch(e){console.warn('WebGL off',e);G3ON=false;g3ok=false;if(g3c)g3c.style.display='none';$('#g3b').style.opacity=.4}}
+function rgbOf(c){const m=/hsl\(([\d.]+),\s*([\d.]+)%,\s*([\d.]+)%\)/.exec(c);if(!m)return[.9,.7,.3];const h=+m[1]/360,sa=+m[2]/100,l=+m[3]/100;const f=(p,q,t)=>{if(t<0)t+=1;if(t>1)t-=1;if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p};const q=l<.5?l*(1+sa):l+sa-l*sa,p=2*l-q;return[f(p,q,h+1/3),f(p,q,h),f(p,q,h-1/3)]}
+function draw3D(t,k){if(!g3ok)return;
+ if(!G3ON||k<2.6){gl.viewport(0,0,g3c.width,g3c.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);return}
+ const w=cv.width,h=cv.height,arr=[];
+ const proj=(wx,wy,z)=>[wx*k+view.x,wy*k+view.y-z*k,1-2*Math.min(1,Math.max(0,wy/H))];
+ const box=(x0,y0,wd,Hw,col,nf,lit)=>{const P=[[x0,y0,0],[x0+wd,y0,0],[x0+wd,y0+wd,0],[x0,y0+wd,0],[x0,y0,Hw],[x0+wd,y0,Hw],[x0+wd,y0+wd,Hw],[x0,y0+wd,Hw]];
+  const F=[[0,1,5,4,[0,-1,0]],[1,2,6,5,[1,0,0]],[2,3,7,6,[0,1,0]],[3,0,4,7,[-1,0,0]],[4,5,6,7,[0,0,1]]];
+  F.forEach(f=>{const n=f[4],corner=[[0,0],[1,0],[1,1],[0,1]],ix=[0,1,2,0,2,3];
+   ix.forEach(j=>{const vi=[f[0],f[1],f[2],f[3]][j],p=P[vi],cu=corner[j];const sc=proj(p[0],p[1],p[2]);
+    const u=n[2]!=1?(cu[0]?wd*k:0)+(p[0]+p[1])*k*.0:cu[0]*wd*k, v=p[2]*k;
+    const c=n[2]==1?col.map(x=>x*1.1):col;
+    arr.push(sc[0],sc[1],sc[2],n[0],n[1],n[2],u,v,c[0],c[1],c[2],lit)})})};
+ CL.forEach((q,j)=>{const sx=q.x*k+view.x,sy=q.y*k+view.y;if(sx<-200||sy<-200||sx>w+200||sy>h+200)return;
+  const lv=S.cl[j],n=3+lv*2+(lv>2?1:0),col=rgbOf(C[S.cown[j]].col),nf=Math.max(0,-Math.cos((q.x/W*360-180-((S.d*15)%360-180))*Math.PI/180));
+  const mineC=S.cown[j]==M?1:0;
+  for(let i=0;i<n;i++){const hh=hash(j*17+i*5+1),X=(hash(j*7+i*3)-.5)*11/k,Y=(hash(j*3+i*11+2)-.5)*11/k,wd=(2.8+hh*2.4)*2.6/k,Hw=((16+lv*6+hh*(18+lv*5))*.9)/k;
+   box(q.x+X,q.y+Y,wd,Hw,[col[0]*.7+.12,col[1]*.7+.14,col[2]*.7+.18],nf,nf*.9+mineC*.1)}});
+ gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ if(!arr.length)return;
+ gl.useProgram(g3p);gl.bindBuffer(gl.ARRAY_BUFFER,g3b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.DYNAMIC_DRAW);
+ const st=12*4;const at=(name,size,off)=>{const l=gl.getAttribLocation(g3p,name);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,st,off*4)};
+ at('p',3,0);at('n',3,3);at('uv',2,6);at('cc',4,8);
+ gl.uniform2f(gl.getUniformLocation(g3p,'res'),w,h);
+ gl.drawArrays(gl.TRIANGLES,0,arr.length/12)}
+function grainFx(t){if(!GRN){const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d'),d=g.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);GRN=cx.createPattern(c,'repeat')}
+ cx.save();cx.setTransform(1,0,0,1,(t*.05)%160,(t*.031)%160);cx.globalAlpha=.07;cx.globalCompositeOperation='overlay';cx.fillStyle=GRN;cx.fillRect(-160,-160,cv.width+320,cv.height+320);cx.restore()}
+// ---- نقشهٔ شش‌ضلعی (مثل فیلم دوم) ----
+function hexPattern(){const r=16,w=Math.sqrt(3)*r,c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(3*r);const g=c.getContext('2d');
+ g.strokeStyle='rgba(170,225,255,.7)';g.lineWidth=1.4;
+ const hx=(cx0,cy0)=>{g.beginPath();for(let i=0;i<6;i++){const an=Math.PI/180*(60*i-90),px=cx0+r*Math.cos(an),py=cy0+r*Math.sin(an);i?g.lineTo(px,py):g.moveTo(px,py)}g.closePath();g.stroke()};
+ for(const dx of [-w,0,w])for(const dy of [-3*r,0,3*r]){hx(dx,dy);hx(dx+w/2,dy+1.5*r)}
+ return cx.createPattern(c,'repeat')}
+function sharedBorders(k,t){if(!S||!C[M])return;const m=C[M];cx.save();cx.setTransform(k,0,0,k,view.x,view.y);
+ C.forEach((c,j)=>{if(j==M||!m.nb.has(j))return;cx.save();cx.beginPath();cx.rect(-W,-H,W*3,H*3);cx.clip(c.p);
+  cx.strokeStyle=S.war[S.own[j]]?`rgba(255,70,60,${.6+.4*Math.sin(t/200)})`:'rgba(120,230,255,.95)';cx.lineWidth=2.6/k;cx.setLineDash([10/k,6/k]);cx.lineDashOffset=-t/60;cx.stroke(m.p);cx.restore()});
+ cx.setLineDash([]);cx.restore()}
+function hexOverlay(k,t){if(!ALLP)return;if(!HEXP)HEXP=hexPattern();
+ cx.save();cx.setTransform(k,0,0,k,view.x,view.y);cx.clip(ALLP);
+ cx.globalAlpha=.42+.1*Math.sin(t/900);cx.fillStyle=HEXP;cx.fillRect(-W,-H,W*3,H*3);
+ cx.restore()}
+// ---- شهرهای ایزومتریک سه‌بعدی (مثل ویدیو) ----
+const ip=(x,y,X,Y,Z)=>[x+(X-Y)*.87,y+(X+Y)*.5-Z];
+function poly(p,fill){cx.beginPath();p.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));cx.closePath();cx.fillStyle=fill;cx.fill()}
+function cityBlock(x,y,s,lv,j,col,m,nf,wins){
+ const R=13*s,by=y+2*s,n=3+lv*2+(lv>2?1:0);
+ cx.save();
+ cx.beginPath();for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3,p=ip(x,by,Math.cos(a)*R,Math.sin(a)*R,0);i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])}cx.closePath();
+ cx.fillStyle='rgba(44,50,62,.95)';cx.fill();cx.strokeStyle=m?'#e7b64a':'rgba(200,215,235,.55)';cx.lineWidth=m?1.6:1;cx.stroke();
+ const T=[];for(let q=0;q<n;q++){const hh=hash(j*17+q*5+1),X=(hash(j*7+q*3)-.5)*R*1.3,Y=(hash(j*3+q*11+2)-.5)*R*1.3,w=(2.8+hh*2.4)*s,H=(16+lv*6+hh*(18+lv*5))*s*(1-Math.hypot(X,Y)/(R*1.6)*.4);T.push({X,Y,w,H,q})}
+ T.sort((a,b)=>(a.X+a.Y)-(b.X+b.Y));
+ let top=by;
+ T.forEach(o=>{const X0=o.X,Y0=o.Y,w=o.w,H=o.H,P=(X,Y,Z)=>ip(x,by,X,Y,Z);top=Math.min(top,P(X0,Y0,H)[1]);
+  poly([P(X0+w,Y0,0),P(X0+w,Y0+w,0),P(X0+w,Y0+w,H),P(X0+w,Y0,H)],'hsl(215,10%,26%)');
+  poly([P(X0,Y0+w,0),P(X0+w,Y0+w,0),P(X0+w,Y0+w,H),P(X0,Y0+w,H)],'hsl(215,9%,38%)');
+  poly([P(X0,Y0,H),P(X0+w,Y0,H),P(X0+w,Y0+w,H),P(X0,Y0+w,H)],'hsl(215,8%,58%)');
+  if(wins){const rows=Math.min(9,Math.max(2,Math.floor(H/(2.8*s))));
+   for(let r=0;r<rows;r++)for(let c=0;c<3;c++){const lit=hash(j*9+o.q*31+r*5+c*3)+nf*.7>.42,p=P(X0+w,Y0+(c+.5)*w/3,(r+.6)*2.8*s);cx.fillStyle=lit?(nf>.3?'#ffe27a':'#f5b73a'):'#2a3446';cx.fillRect(p[0]-.8*s,p[1]-.8*s,1.6*s,1.6*s)}
+   for(let r=0;r<rows;r++)for(let c=0;c<2;c++){const lit=hash(j*5+o.q*13+r*7+c)+nf*.7>.42,p=P(X0+(c+.5)*w/2,Y0+w,(r+.6)*2.8*s);cx.fillStyle=lit?'#ffd06a':'#243044';cx.fillRect(p[0]-.8*s,p[1]-.8*s,1.6*s,1.6*s)}}
+  if(o.q==n-1&&H>14*s){const a=P(X0+w/2,Y0+w/2,H),b2=P(X0+w/2,Y0+w/2,H+12*s);cx.strokeStyle='#d6dde8';cx.lineWidth=1;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b2[0],b2[1]);cx.stroke();cx.fillStyle=m?'#e7b64a':col;cx.beginPath();cx.arc(b2[0],b2[1],1.6*s,0,7);cx.fill();top=Math.min(top,b2[1])}
+ });
+ cx.restore();
+ return top;
+}
+function plate(x,y,name,lv,m){cx.save();cx.font='bold 10px Tahoma';cx.textAlign='center';const w2=cx.measureText(name).width+22,h=16;
+ cx.fillStyle='rgba(8,14,24,.9)';cx.strokeStyle=m?'#e7b64a':'rgba(160,200,240,.6)';cx.lineWidth=1;cx.beginPath();cx.rect(x-w2/2,y-h,w2,h);cx.fill();cx.stroke();
+ cx.fillStyle='#fff';cx.fillText('L'+lv+' · '+name,x,y-4.5);cx.fillStyle=m?'#e7b64a':'#6fa4e0';cx.fillRect(x-w2/2,y,w2*Math.min(1,lv/4),2.5);cx.restore()}
+// ---- موشک واقعی با دنباله آتش و قوس (مثل ویدیو) ----
+const arcAt=(u,q)=>{const hg=u.ty=='m'?34:u.ty=='d'?12:8;return[u.a[0]+(u.b[0]-u.a[0])*q,u.a[1]+(u.b[1]-u.a[1])*q-Math.sin(q*Math.PI)*hg]};
+function missile(u,x,y,tt,k){
+ const dr=u.ty=='d'?.6:1,N=24,t1=Math.max(0,Math.min(u.t,1));
+ cx.save();cx.lineCap='round';
+ for(let pass=0;pass<2;pass++){cx.beginPath();for(let i=0;i<=N;i++){const p=arcAt(u,t1*i/N);i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])}
+  cx.strokeStyle=pass?'rgba(255,240,200,.95)':'rgba(255,110,40,.55)';cx.lineWidth=(pass?1:4)/k;cx.shadowColor='#ff7a2a';cx.shadowBlur=pass?6:14;cx.stroke()}
+ cx.shadowBlur=0;
+ const p2=arcAt(u,Math.min(1,u.t+.02)),ang=Math.atan2(p2[1]-y,p2[0]-x);
+ cx.translate(x,y);cx.rotate(ang);cx.scale(1.5/k,1.5/k);
+ const fl=(12+Math.sin(tt/40+x)*4)*dr;
+ const g=cx.createLinearGradient(-24,0,-8,0);g.addColorStop(0,'rgba(255,250,200,0)');g.addColorStop(.35,'rgba(255,190,60,.95)');g.addColorStop(1,'rgba(255,100,20,1)');
+ cx.fillStyle=g;cx.beginPath();cx.moveTo(-8,-3);cx.lineTo(-8-fl*2,0);cx.lineTo(-8,3);cx.fill();
+ cx.fillStyle='#cfd6e0';cx.strokeStyle='#2a3240';cx.lineWidth=1;cx.beginPath();cx.moveTo(14,0);cx.quadraticCurveTo(10,-4.5,-9,-4);cx.lineTo(-9,4);cx.quadraticCurveTo(10,4.5,14,0);cx.fill();cx.stroke();
+ cx.fillStyle=u.col;cx.fillRect(-5,-4,4,8);
+ cx.fillStyle='#ff5a4a';cx.beginPath();cx.moveTo(14,0);cx.lineTo(9,-3.2);cx.lineTo(9,3.2);cx.fill();
+ cx.fillStyle='#9aa6b8';cx.beginPath();cx.moveTo(-9,-4);cx.lineTo(-13,-8);cx.lineTo(-11,-3);cx.fill();cx.beginPath();cx.moveTo(-9,4);cx.lineTo(-13,8);cx.lineTo(-11,3);cx.fill();
+ cx.restore();
+}
+function dimg(im){const f=im.width/W,x0=Math.max(0,-view.x/view.k),y0=Math.max(0,-view.y/view.k),x1=Math.min(W,(cv.width-view.x)/view.k),y1=Math.min(H,(cv.height-view.y)/view.k);if(x1<=x0||y1<=y0)return;cx.drawImage(im,x0*f,y0*f,(x1-x0)*f,(y1-y0)*f,x0,y0,x1-x0,y1-y0)}
+function bdg(x,y,col,ty,n,gold){const bw=48,bh=17;cx.fillStyle='rgba(8,14,24,.88)';cx.fillRect(x-bw/2,y,bw,bh);cx.strokeStyle=gold?'#e7b64a':'rgba(255,255,255,.35)';cx.lineWidth=1.3;if(!gold)cx.setLineDash([3,2]);cx.strokeRect(x-bw/2,y,bw,bh);cx.setLineDash([]);cx.fillStyle=col;cx.fillRect(x-bw/2+1,y+1,4,bh-2);ico(ty,x-bw/2+15,y+bh/2,0,1.6,'#e8eef8');cx.fillStyle='#fff';cx.font='bold 11px Tahoma';cx.fillText(Math.round(n),x+12,y+12.5)}
+function ico(ty,x,y,a,k,col){
+ if(ty!='a'&&ty!='n'&&ty!='g'&&ty!='s')return ico_old(ty,x,y,a,k,col);
+ cx.save();cx.translate(x,y);cx.rotate(a);cx.scale(1.4/k,1.4/k);
+ const sh=(ox)=>{cx.fillStyle='rgba(0,0,0,.35)';cx.beginPath();cx.ellipse(ox,4,12,4,0,0,7);cx.fill()};
+ if(ty=='a'){ // جنگنده/بمب‌افکن با بال‌های تیز و شعلهٔ موتور
+  sh(-3);
+  const g=cx.createRadialGradient(-14,0,0,-14,0,8);g.addColorStop(0,'rgba(255,220,140,.95)');g.addColorStop(1,'rgba(255,120,30,0)');cx.fillStyle=g;cx.beginPath();cx.arc(-14,0,8,0,7);cx.fill();
+  cx.fillStyle=col;cx.strokeStyle='#0c1220';cx.lineWidth=.9;
+  cx.beginPath();cx.moveTo(16,0);cx.lineTo(4,-2.2);cx.lineTo(-6,-13);cx.lineTo(-10,-13);cx.lineTo(-5,-2);cx.lineTo(-12,-2);cx.lineTo(-14,-6);cx.lineTo(-14,6);cx.lineTo(-12,2);cx.lineTo(-5,2);cx.lineTo(-10,13);cx.lineTo(-6,13);cx.lineTo(4,2.2);cx.closePath();cx.fill();cx.stroke();
+  cx.fillStyle='rgba(200,235,255,.9)';cx.beginPath();cx.ellipse(6,0,3.2,1.6,0,0,7);cx.fill();
+  cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=.6;cx.beginPath();cx.moveTo(10,-1);cx.lineTo(-6,-1);cx.stroke();
+ } else if(ty=='n'){ // ناوشکن با بدنهٔ کشیده، روبنا و موج پشتی
+  sh(-2);
+  cx.fillStyle='rgba(235,245,255,.55)';cx.beginPath();cx.moveTo(-16,-4);cx.lineTo(-30,-7);cx.lineTo(-30,7);cx.lineTo(-16,4);cx.closePath();cx.fill();
+  cx.fillStyle='#d8dee8';cx.strokeStyle='#0c1220';cx.lineWidth=.9;
+  cx.beginPath();cx.moveTo(18,0);cx.lineTo(10,-5.5);cx.lineTo(-13,-5.5);cx.lineTo(-15,-4);cx.lineTo(-15,4);cx.lineTo(-13,5.5);cx.lineTo(10,5.5);cx.closePath();cx.fill();cx.stroke();
+  cx.fillStyle=col;cx.fillRect(-12,-5,6,10);cx.fillStyle='#55606e';cx.fillRect(-4,-3.5,8,7);
+  cx.strokeStyle='#dfe6f0';cx.lineWidth=.8;cx.beginPath();cx.moveTo(-2,-3.5);cx.lineTo(-2,-8);cx.stroke();
+  cx.fillStyle='#ff5a4a';cx.fillRect(-16,-2,3,4);
+ } else if(ty=='g'){ // تانک با تراک، بدنه و برج
+  sh(0);
+  cx.fillStyle='#2a2f38';cx.fillRect(-11,-8,22,4);cx.fillRect(-11,4,22,4);
+  cx.fillStyle=col;cx.strokeStyle='#0c1220';cx.lineWidth=.9;cx.fillRect(-9,-5,18,10);cx.strokeRect(-9,-5,18,10);
+  cx.beginPath();cx.arc(0,0,4.6,0,7);cx.fill();cx.stroke();
+  cx.fillStyle='#3b4250';cx.fillRect(4,-1,12,2);
+ } else if(ty=='s'){ // زیردریایی با بدنهٔ کپسولی و برج
+  sh(0);
+  cx.fillStyle='#8fa3b8';cx.strokeStyle='#0c1220';cx.lineWidth=.9;cx.beginPath();cx.ellipse(0,0,14,4.5,0,0,7);cx.fill();cx.stroke();
+  cx.fillStyle=col;cx.fillRect(-3,-7,6,4);cx.strokeRect(-3,-7,6,4);
+ }
+ cx.restore();
+}
+function ico_old(ty,x,y,a,k,col){cx.save();cx.translate(x,y);cx.rotate(a);cx.scale(1/k,1/k);cx.shadowColor='#000';cx.shadowBlur=6;cx.fillStyle=col;cx.strokeStyle='#fff';cx.lineWidth=1.3;cx.beginPath();if(ty=='a'){cx.moveTo(15,0);cx.lineTo(-9,-11);cx.lineTo(-4,0);cx.lineTo(-9,11)}else if(ty=='n'){cx.moveTo(15,0);cx.lineTo(8,6);cx.lineTo(-12,6);cx.lineTo(-12,-6);cx.lineTo(8,-6)}else if(ty=='m'){cx.moveTo(15,0);cx.lineTo(5,-3);cx.lineTo(-9,-3);cx.lineTo(-14,-8);cx.lineTo(-14,8);cx.lineTo(-9,3);cx.lineTo(5,3)}else if(ty=='d'){cx.moveTo(10,0);cx.lineTo(0,-9);cx.lineTo(-10,0);cx.lineTo(0,9)}else if(ty=='s'){cx.moveTo(15,0);cx.lineTo(9,5);cx.lineTo(-12,5);cx.lineTo(-15,0);cx.lineTo(-12,-5);cx.lineTo(9,-5)}else cx.rect(-10,-6,20,12);cx.closePath();cx.fill();cx.stroke();cx.shadowBlur=0;cx.fillStyle='#fff';if(ty=='g')cx.fillRect(-2,-3,13,6);if(ty=='n')cx.fillRect(-4,-3,8,6);cx.restore()}
+const PT=new Uint8Array(512);{let r=12345;for(let i=0;i<256;i++)PT[i]=i;for(let i=255;i>0;i--){r=(r*1664525+1013904223)>>>0;const j=r%(i+1),q=PT[i];PT[i]=PT[j];PT[j]=q}for(let i=0;i<256;i++)PT[i+256]=PT[i]}
+const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=PT[PT[xi&255]+(yi&255)],b=PT[PT[(xi+1)&255]+(yi&255)],c=PT[PT[xi&255]+((yi+1)&255)],d=PT[PT[(xi+1)&255]+((yi+1)&255)];return(a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v)/255};
+const fbm=(x,y)=>{let s=0,a=.5;for(let o=0;o<4;o++){s+=a*vn(x,y);x*=2.03;y*=2.03;a*=.5}return s};
+CS=document.createElement('canvas');CS.width=CS.height=128;{const c=CS.getContext('2d'),g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,128,128)}
+function buildTerrain(done){try{const TW=1536,TH=768,el=new Float32Array(TW*TH),A=document.createElement('canvas');A.width=TW;A.height=TH;const ax=A.getContext('2d'),im=ax.createImageData(TW,TH),d=im.data,O=document.createElement('canvas');O.width=TW;O.height=TH;const ox=O.getContext('2d'),oim=ox.createImageData(TW,TH),od=oim.data;for(let q=0;q<od.length;q+=4){od[q]=8;od[q+1]=40;od[q+2]=80;od[q+3]=255}let row=0,ph=0;const mix=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+function step(){try{const end=Math.min(TH,row+64);
+if(ph==0){for(let y=row;y<end;y++)for(let x=0;x<TW;x++)el[y*TW+x]=fbm(x/110,y/110)}
+else{for(let y=Math.max(1,row);y<Math.min(TH-1,end);y++){const lat=90-y/TH*180;for(let x=1;x<TW-1;x++){const i=y*TW+x,e=el[i],lon=x/TW*360-180,m=fbm(x/160+50,y/160+50),dry=Math.exp(-Math.pow((Math.abs(lat)-27)/11,2))*.9+(lon>-20&&lon<70&&Math.abs(lat-25)<12?.25:0),veg=cl(m*1.5-dry*.95+.2-Math.abs(lat)/160,0,1);
+let r=mix(200,58,veg),g=mix(165,105,veg),b=mix(108,50,veg);const rg=1-Math.abs(2*fbm(x/60+9,y/60+9)-1),f=cl((e-.45)*3.2*rg+(e-.62)*3,0,1);r=mix(r,128,f);g=mix(g,112,f);b=mix(b,98,f);const sn=cl((e-.68)*8,0,1);r=mix(r,242,sn);g=mix(g,245,sn);b=mix(b,250,sn);const ice=cl((Math.abs(lat)-66)/6,0,1);r=mix(r,238,ice);g=mix(g,244,ice);b=mix(b,250,ice);
+const sh=cl(1+((el[i-1]-el[i+1])+(el[i-TW]-el[i+TW]))*7,.55,1.45),o=i*4;d[o]=cl(r*sh,0,255);d[o+1]=cl(g*sh,0,255);d[o+2]=cl(b*sh,0,255);d[o+3]=255;const dp=cl((e-.35)*2.2,0,1);od[o]=mix(6,24,dp);od[o+1]=mix(26,92,dp);od[o+2]=mix(58,148,dp)}}}
+row=end;if(row<TH)return setTimeout(step,0);if(ph==0){ph=1;row=0;return setTimeout(step,0)}finish()}catch(e){console.error(e);done()}}
+function finish(){try{ax.putImageData(im,0,0);ox.putImageData(oim,0,0);const all=new Path2D();C.forEach(c=>all.addPath(c.p));TT=document.createElement('canvas');TT.width=TW;TT.height=TH;const tx=TT.getContext('2d');tx.save();tx.scale(TW/W,TH/H);tx.clip(all);tx.setTransform(1,0,0,1,0,0);tx.drawImage(A,0,0);tx.restore();
+L0=document.createElement('canvas');L0.width=TW;L0.height=TH;const lx=L0.getContext('2d'),g=lx.createLinearGradient(0,0,0,TH);g.addColorStop(0,'#0b2a52');g.addColorStop(.5,'#0a3566');g.addColorStop(1,'#071f40');lx.drawImage(O,0,0);lx.save();lx.scale(TW/W,TH/H);lx.fillStyle='#000';lx.shadowColor='rgba(60,160,235,.55)';lx.shadowBlur=34;lx.fill(all);lx.shadowColor='rgba(120,210,255,.8)';lx.shadowBlur=10;lx.fill(all);lx.restore()}catch(e){console.error(e);TT=L0=null}done()}
+step()}catch(e){console.error(e);done()}}
+const hxc=document.createElement('canvas');hxc.width=28;hxc.height=48;{const h=hxc.getContext('2d');h.strokeStyle='rgba(255,255,255,.55)';h.beginPath();h.moveTo(14,0);h.lineTo(28,8);h.lineTo(28,24);h.lineTo(14,32);h.lineTo(0,24);h.lineTo(0,8);h.closePath();h.moveTo(14,32);h.lineTo(14,48);h.stroke()}
+function tw(x,y,w,h,col){cx.fillStyle=col;cx.fillRect(x,y-h,w,h);cx.fillStyle='rgba(0,0,0,.4)';cx.beginPath();cx.moveTo(x+w,y-h);cx.lineTo(x+w*1.5,y-h-w*.35);cx.lineTo(x+w*1.5,y-w*.35);cx.lineTo(x+w,y);cx.fill();cx.fillStyle='rgba(255,255,255,.4)';cx.beginPath();cx.moveTo(x,y-h);cx.lineTo(x+w*.5,y-h-w*.35);cx.lineTo(x+w*1.5,y-h-w*.35);cx.lineTo(x+w,y-h);cx.fill();cx.fillStyle='#ffe9a0';for(let r=3;r<h-2;r+=4)for(let c=2;c<w-1;c+=3)if(((r*7+c*13+(x|0))%5)>1)cx.fillRect(x+c,y-r,1.4,1.6)}
+const RO={364:3,368:3,682:3,784:3,414:3,634:3,643:3,840:2,566:2,12:2,434:2,76:2,124:2,512:2,887:1},RGS={364:3,643:3,634:3,795:3,840:2,12:2};
+const res=i=>{const id=C[i].id,o=C[i].ov||{};return[o.oil??RO[id]??(hash(id+1)>.8?1:0),o.gas??RGS[id]??(hash(id+2)>.85?1:0),o.agri??(1+Math.floor(hash(id+3)*3))]};
+const owned=()=>C.map((_,i)=>i).filter(mine),cnt=()=>owned().length;
+const income=()=>{const cc=ckN(),pf=(cc>0||Object.keys(S.war).length>2)?.9:1,r=inc0();return Math.round(r>0?r*(1-CFG.econ.chokeIncomeTax*cc)*pf:r)};const inc0=()=>{let g=0;owned().forEach(i=>g+=C[i].gdp);return Math.round(g*.025*(S.tax/20)+S.bld.f*6+owned().reduce((s,i)=>s+res(i)[0],0)*5+CL.reduce((s,c,j)=>s+(S.cown[j]==M?S.cl[j]*1.5:0),0)+Object.keys(S.trd).length*5-owned().reduce((s,i)=>s+S.army[i],0)*.35)};
+const techN=()=>Object.keys(S.tech).length,mult=()=>1+.15*techN();
+function attackLine(u,t,k){const col=u.col||'#ff9040',ang=Math.atan2(u.b[1]-u.a[1],u.b[0]-u.a[0]);
+ cx.save();cx.strokeStyle=col;cx.globalAlpha=.9;cx.lineWidth=2.4/k;cx.shadowColor=col;cx.shadowBlur=10;
+ cx.beginPath();cx.moveTo(u.a[0],u.a[1]);cx.lineTo(u.b[0],u.b[1]);cx.stroke();
+ const ax=u.b[0]-Math.cos(ang)*14/k,ay=u.b[1]-Math.sin(ang)*14/k;cx.fillStyle=col;cx.beginPath();cx.moveTo(u.b[0],u.b[1]);cx.lineTo(ax-Math.sin(ang)*6/k,ay+Math.cos(ang)*6/k);cx.lineTo(ax+Math.sin(ang)*6/k,ay-Math.cos(ang)*6/k);cx.fill();
+ cx.restore()}
+const UNITS={tank:['تانک',40,3],art:['توپخانه',30,2],fgt:['جنگنده',70,4],bmb:['بمب‌افکن',110,6],des:['ناوشکن',90,5],sub:['زیردریایی',120,6],drn:['پهپاد',35,2],msl:['موشک بالستیک',50,7]};
+function capCity(j,by){const q=CL[j];cap(`🏙️ ${q.n} به دست ${C[by].n} افتاد — جنگ ادامه دارد`);RG.push({x:q.x,y:q.y,l:1});for(let n=0;n<18;n++)FX.push({x:q.x,y:q.y,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3-.5,l:1,hot:n%2==0});boom();SH=.8}
+function regions(k){cx.save();cx.setTransform(k,0,0,k,view.x,view.y);
+ C.forEach((c,i)=>{const ms=CL.map((q,j)=>j).filter(j=>CL[j].ci==i);if(ms.length<2||!ms.some(j=>S.cown[j]!=S.own[i]))return;
+  cx.save();cx.beginPath();cx.rect(-W,-H,W*3,H*3);cx.clip(c.p);
+  ms.forEach(j=>{if(S.cown[j]==S.own[i])return;const q=CL[j],g=cx.createRadialGradient(q.x,q.y,0,q.x,q.y,80);g.addColorStop(0,C[S.cown[j]].col);g.addColorStop(1,'rgba(0,0,0,0)');cx.globalAlpha=.75;cx.fillStyle=g;cx.beginPath();cx.arc(q.x,q.y,80,0,7);cx.fill();cx.globalAlpha=1});
+  cx.restore()});
+ cx.restore()}
+function capFx(to,by){const c=C[to];cap(`🏳️ ${c.n} تصرف شد — پرچم ${C[by].n} برافراشته شد`);SH=1.4;FL=.45;boom();
+ for(let r=0;r<3;r++)RG.push({x:c.cx,y:c.cy,l:1+r*.35});
+ for(let n=0;n<40;n++)FX.push({x:c.cx,y:c.cy,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4-.8,l:1,hot:n%2==0});
+ for(let n=0;n<10;n++)SM.push({x:c.cx+(Math.random()-.5)*30,y:c.cy+(Math.random()-.5)*20,l:1,big:1});
+ CL.forEach((q,j)=>{if(q.ci==to){RG.push({x:q.x,y:q.y,l:1});FT.push({x:q.x,y:q.y,s:'🏙️ '+q.n,l:1})}})}
+function conquer(to,by){const old=S.own[to];if(old==by)return;
+if(S.own[to]==to||true){const core=S.own.map((o,k)=>o==to?k:-1).filter(k=>k>=0);core.forEach(k=>{S.own[k]=by;S.army[k]=Math.max(3,Math.round(S.army[k]*.3));CL.forEach((q,j)=>{if(q.ci==k)S.cown[j]=by})})}
+S.army[to]=Math.max(4,S.army[to]);delete S.war[to];
+news(`${C[to].n} به دست ${C[by].n} افتاد!`);beep(90,.6);capFx(to,by);
+if(!mine(M)&&S.own[M]!=M){run=false;S.speed=0;setTimeout(()=>alert('ایران سقوط کرد. بازی تمام شد.'),200)}
+else if(cnt()>=Math.ceil(C.length*.5)){S.speed=0;setTimeout(()=>alert('پیروزی! تسلط بر جهان.'),200)}}
+function launch(fr,to,ty,pw,col,city){if(pw<=0)return;const n=ty=='n'||ty=='s'?1:ty=='m'?5:3;for(let i=0;i<n;i++)U.push({a:[C[fr].cx,C[fr].cy],b:[C[to].cx+(i-1)*5,C[to].cy+(i%2)*4],t:-i*.2,ty,to,fr,pw:Math.max(1,Math.round(pw/n)),col,city});if(mine(to)&&S.own[fr]!=M){FL=.5;sfx('alarm');cap('آژیر خطر — حمله به '+C[to].n)}if(!((ty=='a'||ty=='m'||ty=='d')&&sfx('launch')))beep(ty=='a'?500:200,.25)}
+function atk(ty){const i=sel;if(i==null)return news('ابتدا کشوری را روی نقشه انتخاب کنید.');if(mine(i))return news('این کشور متعلق به شماست.');
+const o=own(i);if(!S.war[o])return news(`با ${C[o].n} در جنگ نیستید (از تب دیپلماسی اعلان جنگ کنید).`);
+if(ty=='m'&&!S.tech[0])return news('ابتدا فناوری موشک بالستیک را پژوهش کنید.');if(ty=='s'&&!(S.tech[5]&&S.bld.p))return news('زیردریایی به پژوهش و بندر نیاز دارد.');const cost={g:25,a:40,n:35,m:60,d:30,s:60}[ty];if(S.money<cost)return news('پول کافی نیست.');
+let src=M;if(ty=='g'){const c=owned().filter(j=>C[j].nb.has(i)).sort((a,b)=>S.army[b]-S.army[a]);if(!c.length)return news('مرز زمینی مشترک ندارید؛ حمله هوایی یا دریایی بزنید.');src=c[0]}
+const pw=Math.round((S.army[src]*.25+2)*{g:1.3,a:1.1,n:1,m:1.8,d:.7,s:1.5}[ty]*mult()*(1+(ty=='a'?S.bld.a:ty=='n'||ty=='s'?S.bld.p:0)*.1));
+S.money-=cost;if(ty=='g'||ty=='a'||ty=='n')S.army[src]=Math.max(1,S.army[src]-Math.ceil(pw/3));launch(src,i,ty,pw,C[M].col,(ty=='m'||ty=='d')&&selC!=null&&CL[selC].ci==i?selC:null);if(camOn)cam={x:C[i].cx,y:C[i].cy,k:Math.max(view.k,3.4),ttl:3800};cap({g:'نبرد زمینی آغاز شد',a:'آسمان را بلرزان',n:'ناوگان در حرکت است',m:'موشک‌باران آغاز شد',d:'یورش پهپادها',s:'زیردریایی در حرکت است'}[ty]+' — '+C[i].n);upd()}
+const A={tab:t=>{T=t;rp=true},sel:i=>{sel=+i},
+tax:v=>{S.tax=+v},
+rec:n=>{n=+n;const c=n*6;if(S.money<c)return news('پول کافی نیست.');S.money-=c;S.army[M]+=n;news(`${n} لشکر آموزش دید.`)},
+atkg:()=>atk('g'),atka:()=>atk('a'),atkn:()=>atk('n'),
+war:()=>{if(sel==null||mine(sel))return;const o=own(sel);S.war[o]=1;S.rel[o]=-80;delete S.pact[o];news(`به ${C[o].n} اعلان جنگ دادید!`);retaliate(o);const bl=0;C.forEach((c,i)=>{if(false&&alive(i)&&i!=o&&i!=M&&(hash(i+77)*3|0)==bl&&!S.pact[i]&&!S.war[i]&&S.rel[i]<40&&Math.random()<.5){S.war[i]=1;news(`${c.n} به نفع هم‌بلوکی‌اش به شما اعلان جنگ داد.`)}})},
+peace:()=>{const o=own(sel);if(!S.war[o])return;if(Math.random()<.45+(S.army[M]>S.army[o]?.25:0)){delete S.war[o];S.rel[o]=-10;news(`صلح با ${C[o].n} برقرار شد.`)}else news(`${C[o].n} پیشنهاد صلح را رد کرد.`)},
+imp:()=>{const o=own(sel);if(S.money<20)return news('پول کافی نیست.');S.money-=20;S.rel[o]=Math.min(100,S.rel[o]+15);news(`روابط با ${C[o].n} بهبود یافت.`)},
+ally:()=>{const o=own(sel);if(S.rel[o]<60)return news('روابط برای اتحاد کافی نیست (حداقل ۶۰).');S.pact[o]=1;news(`پیمان اتحاد با ${C[o].n} امضا شد.`)},
+trade:()=>{const o=own(sel);if(S.war[o])return news('در جنگ تجارت ممکن نیست.');if(S.trd[o])return news('قرارداد قبلاً بسته شده.');S.trd[o]=1;S.rel[o]=Math.min(100,S.rel[o]+5);news(`قرارداد تجاری با ${C[o].n} (+۵ درآمد ماهانه).`)},
+oil:()=>{const v=Math.round((S.oil+spk())*3);S.money+=v;news(`نفت فروخته شد: +${v}`)},
+bld:k=>{const c={f:80,b:60,a:100,p:90,w:150,ad:90,ag:70}[k];if(S.money<c)return news('پول کافی نیست.');S.money-=c;S.bld[k]++;news('ساخت‌وساز تکمیل شد.')},
+res:k=>{const t=TECH[+k];if(S.tech[k])return;if(S.money<t[1])return news('پول کافی نیست.');S.money-=t[1];S.tech[k]=1;if(+k==7)C.forEach((_,i)=>{S.rel[i]=Math.max(-100,S.rel[i]-10)});news(`پژوهش «${t[0]}» کامل شد.`)}};
+A.atkm=()=>atk('m');A.atkd=()=>atk('d');A.atks=()=>atk('s');A.selk=i=>{selK=+i};
+A.closek=i=>{const c=CK[+i];if(!C.some((x,j)=>mine(j)&&c[4].includes(x.id)))return news('هیچ‌یک از کشورهای ساحلی این تنگه در اختیار شما نیست.');if(S.ck[c[0]])return;S.ck[c[0]]=1;C.forEach((_,j)=>{S.rel[j]=Math.max(-100,S.rel[j]-10)});FL=.5;news(`🔴 ${c[1]} بسته شد! قیمت نفت جهش می‌کند.`)};
+A.openk=i=>{const c=CK[+i];S.ck[c[0]]=0;news(`🟢 ${c[1]} بازگشایی شد.`)};
+const tg=()=>{if(sel==null||mine(sel)){news('ابتدا یک کشور دیگر را انتخاب کنید.');return null}return own(sel)};
+A.cyb=()=>{const o=tg();if(o==null)return;if(S.money<40)return news('پول کافی نیست.');S.money-=40;if(Math.random()<(S.tech[3]?.75:.6)){S.army[o]=Math.max(2,Math.round(S.army[o]*.88));C[o].gdp*=.95;news(`🖥️ حملهٔ سایبری به ${C[o].n} موفق بود.`)}else{S.rel[o]=Math.max(-100,S.rel[o]-20);news(`🖥️ نفوذ شما به ${C[o].n} کشف شد (روابط −۲۰).`)}};
+A.sab=()=>{const o=tg();if(o==null)return;if(S.money<30)return news('پول کافی نیست.');S.money-=30;if(Math.random()<.55){S.army[o]=Math.max(2,S.army[o]-Math.ceil(S.army[o]*.1));news(`💥 خرابکاری در ${C[o].n} موفق بود.`)}else{S.rel[o]=Math.max(-100,S.rel[o]-15);news(`خرابکاری در ${C[o].n} لو رفت.`)}};
+A.unr=()=>{const o=tg();if(o==null)return;if(S.money<25)return news('پول کافی نیست.');S.money-=25;S.rel[o]=Math.max(-100,S.rel[o]-10);if(Math.random()<.5){C[o].gdp*=.96;S.army[o]=Math.max(2,S.army[o]-2);news(`📢 بی‌ثباتی در ${C[o].n} ایجاد شد.`)}else news('عملیات بی‌ثباتی نتیجه نداد.')};
+A.san=()=>{const o=tg();if(o==null)return;if(S.sanc[o]){delete S.sanc[o];news(`تحریم ${C[o].n} لغو شد.`)}else{S.sanc[o]=1;S.rel[o]=Math.max(-100,S.rel[o]-15);news(`🚫 تحریم ${C[o].n} اعمال شد.`)}};
+A.blk=()=>{const o=tg();if(o==null)return;if(!S.war[o])return news('محاصره فقط در جنگ ممکن است.');if(S.blk[o]){delete S.blk[o];news('محاصره برداشته شد.')}else{S.blk[o]=1;news(`⚓ محاصرهٔ دریایی ${C[o].n} آغاز شد (ماهی ۳۵$).`)}};
+A.crash=()=>{if(S.money<120)return news('پول کافی نیست.');S.money-=120;if(Math.random()<.5){C.forEach((c,i)=>{if(i!=M&&alive(i))c.gdp=Math.max(c.g0*.5,c.gdp*.93)});S.oil=Math.min(200,S.oil+8);news('📉 سقوط بورس جهانی؛ اقتصاد کشورها آسیب دید.')}else{C[M].gdp*=.97;C.forEach((_,i)=>{S.rel[i]=Math.max(-100,S.rel[i]-5)});news('عملیات لو رفت؛ بازارها علیه شما واکنش نشان دادند.')}};
+A.opec=()=>{if(S.opec>0)return news('کاهش تولید هم‌اکنون فعال است.');S.opec=6;news('🛢️ کاهش تولید اوپک: قیمت نفت شش ماه بالا می‌ماند.')};
+A.tar=()=>{const o=tg();if(o==null)return;if(S.tar[o]){delete S.tar[o];news(`تعرفه علیه ${C[o].n} لغو شد.`)}else{S.tar[o]=1;S.rel[o]=Math.max(-100,S.rel[o]-8);news(`🧱 تعرفهٔ تجاری علیه ${C[o].n} اعمال شد (ماهی −۳$ برای شما).`)}};
+A.pipe=()=>{const o=tg();if(o==null)return;if(S.money<50)return news('پول کافی نیست.');S.money-=50;if(Math.random()<.5){C[o].gdp=Math.max(C[o].g0*.5,C[o].gdp*.95);news(`🔥 خط لوله ${C[o].n} منفجر شد؛ اقتصادش آسیب دید.`)}else{S.rel[o]=Math.max(-100,S.rel[o]-20);news(`خرابکاری خط لوله ${C[o].n} لو رفت (روابط −۲۰).`)}};
+A.pick=i=>{sel=+i;selC=null;T='country';rp=true;if(camOn)cam={x:C[sel].cx,y:C[sel].cy,k:Math.max(view.k,3),ttl:2500}};
+A.qty=v=>{S.q=Math.max(1,+v||1)};A.buy=k=>{const u=UNITS[k];if(!u)return;if(S.money<u[1])return news('پول کافی نیست.');S.money-=u[1];S.units[k]=(S.units[k]||0)+1;if(k=='msl')S.msl=(S.msl||0)+1;if(k=='bmb')S.bmb=(S.bmb||0)+1;S.army[M]+=u[2];news(`${u[0]} به قوای شما اضافه شد.`)};A.sec=v=>{S.secBud=Math.max(0,Math.min(100,+v||0))};
+A.strike=ty=>{const tg0=sel;if(tg0==null||mine(tg0))return news('ابتدا یک کشور دشمن را انتخاب کنید.');const o=own(tg0);if(!S.war[o])return news('حمله فقط علیه کشوری است که با آن در جنگ هستید.');
+ const stock=ty=='m'?(S.msl||0):(S.bmb||0),n=Math.min(S.q||1,stock);
+ if(n<1)return news(ty=='m'?'موشکی آماده نیست: کارخانهٔ تسلیحات بسازید و فناوری موشک بیاموزید.':'بمب‌افکنی آماده نیست: پایگاه هوایی بسازید.');
+ if(ty=='m')S.msl-=n;else S.bmb-=n;
+ const pw=ty=='m'?9:6;
+ for(let i=0;i<n;i++){const jx=(Math.random()-.5)*10;U.push({a:[C[M].cx,C[M].cy],b:[C[tg0].cx+jx,C[tg0].cy+jx*.5],t:-i*.12,ty:ty=='m'?'m':'a',to:tg0,fr:M,pw,col:C[M].col})}
+ news(`${ty=='m'?'🚀 '+n+' موشک':'🛩️ '+n+' بمب‌افکن'} به سوی ${C[tg0].n} اعزام شد.`);FL=.3;beep(180,.4)};
+A.buyw=()=>{const o=tg();if(o==null)return;if(S.war[o])return news('در جنگ سلاح نمی‌خرید.');if(S.rel[o]<20)return news('روابط برای خرید سلاح کافی نیست (حداقل ۲۰).');if(S.money<60)return news('پول کافی نیست.');S.money-=60;S.msl=(S.msl||0)+6;S.rel[o]=Math.min(100,S.rel[o]+2);news(`۶ موشک از ${C[o].n} خریداری شد.`)};
+A.sellw=()=>{const o=tg();if(o==null)return;if(S.war[o])return news('در جنگ سلاح نمی‌فروشید.');if((S.msl||0)<6)return news('موجودی موشک کافی نیست.');S.msl-=6;S.money+=90;S.rel[o]=Math.min(100,S.rel[o]+3);news(`۶ موشک به ${C[o].n} فروخته شد (+۹۰$).`)};
+A.oilto=()=>{const o=tg();if(o==null)return;if(S.war[o])return news('به کشور در جنگ نفت نمی‌فرستیم.');if(S.oilTo[o]){delete S.oilTo[o];news(`ارسال نفت به ${C[o].n} قطع شد.`)}else{S.oilTo[o]=1;S.rel[o]=Math.min(100,S.rel[o]+3);news(`نفت به ${C[o].n} ارسال می‌شود (درآمد ماهانه).`)}};
+A.ltr=()=>{const o=tg();if(o==null)return;if(S.war[o])return news('در جنگ تجارت زمینی ممکن نیست.');if(S.ltr[o]){delete S.ltr[o];news(`تجارت زمینی با ${C[o].n} لغو شد.`);return}
+ const adj=C.some((_,i)=>mine(i)&&C[i].nb.has(o));if(!adj)return news('تجارت زمینی فقط با کشور هم‌مرز ممکن است.');if(S.money<15)return news('پول کافی نیست.');S.money-=15;S.ltr[o]=1;S.rel[o]=Math.min(100,S.rel[o]+4);news(`مسیر تجارت زمینی با ${C[o].n} باز شد (+۸$ ماهانه).`)};
+A.up=()=>{if(selC==null)return;const j=selC,c=CL[j];if(!mine(c.ci))return news('این شهر مال شما نیست.');const cost=50*S.cl[j];if(S.cl[j]>=4)return news('حداکثر سطح شهر.');if(S.money<cost)return news('پول کافی نیست.');S.money-=cost;S.cl[j]++;news(`${c.n} به سطح ${S.cl[j]} ارتقا یافت.`)};
+let bridge=false;
+const summary=()=>({d:S.d,date:$('#dt').textContent,money:Math.round(S.money),income:income(),stability:S.stab,oil:S.oil+spk(),owned:cnt(),total:C.length,wars:Object.keys(S.war).filter(k=>alive(+k)).map(k=>C[k].n),closed:CK.filter(c=>S.ck[c[0]]).map(c=>c[0]),sanctions:Object.keys(S.sanc).map(k=>C[k].n),news:S.news.slice(0,5),countries:C.map((c,i)=>({id:c.id,name:c.n,owner:C[S.own[i]].id,army:S.army[i],gdp:Math.round(c.gdp)}))});
+function runCmd(c){const id=c.id!=null?C.findIndex(x=>x.id==c.id):-1;switch(c.cmd){case'news':news(String(c.text||'').slice(0,160));break;case'closeChoke':if(CK.some(q=>q[0]==c.key)&&!S.ck[c.key]){S.ck[c.key]=1;news('🔴 '+CK.find(q=>q[0]==c.key)[1]+' بسته شد (فرمان بیرونی)')}break;case'openChoke':S.ck[c.key]=0;break;case'sanction':if(id>=0)S.sanc[own(id)]=1;break;case'setOil':S.oil=Math.max(20,Math.min(200,+c.v||S.oil));break;case'setGdp':if(id>=0)C[id].gdp=Math.max(1,+c.v||C[id].gdp);break;case'setArmy':if(id>=0)S.army[id]=Math.max(1,Math.round(+c.v||1));break}upd()}
+setInterval(async()=>{if(!bridge||!S||!run)return;try{fetch('/api/state',{method:'POST',body:JSON.stringify(summary())}).catch(()=>0);const r=await getJ('/api/cmd',2000);(r.cmds||[]).forEach(runCmd)}catch(e){}},3000);
+function listHTML(q){q=(q||'').trim().toLowerCase();return C.map((c,i)=>i).filter(i=>!q||C[i].n.toLowerCase().includes(q)||String(C[i].id)==q).sort((a,b)=>C[a].n.localeCompare(C[b].n,'fa')).slice(0,70).map(i=>`<button data-a="pick" data-g="${i}" style="width:100%;text-align:right;margin:2px 0">${mine(i)?'⭐ ':''}${C[i].n} · ارتش ${S.army[i]}</button>`).join('')}
+function mmDraw(){const m=mm.getContext('2d');m.setTransform(150/W,0,0,75/H,0,0);m.fillStyle='#07101c';m.fillRect(0,0,W,H);C.forEach((c,i)=>{m.fillStyle=S?C[S.own[i]].col:c.col;m.fill(c.p)});m.setTransform(1,0,0,1,0,0);m.strokeStyle='#fff';m.lineWidth=1;m.strokeRect(-view.x/view.k*150/W,-view.y/view.k*75/H,cv.width/view.k*150/W,cv.height/view.k*75/H)}
+const rnd=()=>{const a=C.map((_,i)=>i).filter(i=>alive(i)&&i!=M);return a[Math.floor(Math.random()*a.length)]},cl=(v)=>Math.max(0,Math.min(100,v));
+const EV=[['اعتراضات دانشجویی','گروهی از دانشجویان در پایتخت تجمع کرده‌اند. چه می‌کنید؟',[['گفتگو با معترضان (−۲۰$)',()=>{S.money-=20;S.stab=cl(S.stab+5);news('گفتگو آرامش را برگرداند.')}],['برخورد قاطع',()=>{S.stab=cl(S.stab-8);news('برخورد قاطع، نارضایتی را بیشتر کرد.')}]]],
+['پیشنهاد فروش سلاح','یک خریدار خارجی پیشنهاد خرید محموله‌ای از تجهیزات را داده است.',[['بفروش (+۱۲۰$)',()=>{S.money+=120;S.army[M]=Math.max(2,S.army[M]-3);news('محموله فروخته شد؛ ارتش کوچک‌تر شد.')}],['رد کن',()=>news('پیشنهاد رد شد.')]]],
+['کشف میدان گازی','ذخایر تازه‌ای در جنوب کشف شده است.',[['توسعهٔ فوری (−۶۰$)',()=>{S.money-=60;S.bld.f++;news('میدان گازی توسعه یافت (+درآمد).')}],['فروش حق امتیاز (+۱۰۰$)',()=>{S.money+=100;news('حق امتیاز فروخته شد.')}]]],
+['خشکسالی','کمبود آب و غذا در چند منطقه گزارش شده است.',[['واردات غذا (−۵۰$)',()=>{S.money-=50;S.stab=cl(S.stab+3);news('واردات غذا بحران را مهار کرد.')}],['جیره‌بندی',()=>{S.stab=cl(S.stab-6);news('جیره‌بندی نارضایتی ایجاد کرد.')}]]],
+['حملهٔ سایبری','هکرها به زیرساخت‌های کشور نفوذ کرده‌اند.',[['تقویت دفاع (−۴۰$)',()=>{S.money-=40;news('دفاع سایبری تقویت شد.')}],['تلافی',()=>{const t=rnd();S.rel[t]=Math.max(-100,S.rel[t]-20);S.stab=cl(S.stab+2);news(`تلافی سایبری؛ روابط با ${C[t].n} بدتر شد.`)}]]],
+['مانور مشترک','یک کشور پیشنهاد مانور نظامی مشترک داده است.',[['شرکت (−۳۰$)',()=>{const t=rnd();S.money-=30;S.army[M]+=3;S.rel[t]=Math.min(100,S.rel[t]+15);news(`مانور با ${C[t].n}؛ ارتش قوی‌تر و رابطه بهتر شد.`)}],['رد کن',()=>news('مانور رد شد.')]]],
+['توطئهٔ کودتا','اطلاعات از یک توطئهٔ ناکام در ارتش خبر می‌دهد.',[['پاکسازی',()=>{S.army[M]=Math.max(2,S.army[M]-4);S.stab=cl(S.stab+5);news('پاکسازی انجام شد.')}],['بخشودگی',()=>{S.stab=cl(S.stab-3);news('بخشودگی، شایعات را زیاد کرد.')}]]],
+['تحریم جدید','چند کشور تحریم تازه‌ای وضع کرده‌اند.',[['مقابله دیپلماتیک (−۵۰$)',()=>{S.money-=50;news('تحریم‌ها تا حدی خنثی شد.')}],['تحمل',()=>{S.money-=80;news('تحریم‌ها به اقتصاد ضربه زد (−۸۰$).')}]]]];
+EV.push(['حملهٔ نفتکش','نفتکشی در نزدیکی تنگه هدف قرار گرفته و قیمت نفت نوسان می‌کند.',[['اعزام ناوگان اسکورت (−۴۰$)',()=>{S.money-=40;news('ناوگان اسکورت اعزام شد.')}],['نادیده بگیر',()=>{S.oil=Math.min(160,S.oil+10);news('قیمت نفت بالا رفت.')}]]],['اعتصاب کارگران بندر','اعتصاب در بنادر جنوبی تجارت را مختل کرده است.',[['مذاکره (−۳۰$)',()=>{S.money-=30;news('اعتصاب پایان یافت.')}],['برخورد قاطع',()=>{S.stab=cl(S.stab-6);news('برخورد قاطع نارضایتی ایجاد کرد.')}]]]);
+function decide(){if($('#ev').style.display=='flex')return;const e=EV[Math.floor(Math.random()*EV.length)];S.speed=0;cur=e;$('#evt').textContent=e[0];$('#evd').textContent=e[1];$('#evo').innerHTML=e[2].map((o,i)=>`<button data-e="${i}" class="${i?'':'r'}">${o[0]}</button>`).join('');$('#ev').style.display='flex';upd()}
+// ---- جنگ دوطرفه: کشورهایی که با شما در جنگ‌اند منظم حمله می‌کنند ----
+function retaliate(o){
+ if(!alive(o)||S.army[o]<4)return;
+ const src=C.map((_,i)=>i).filter(i=>S.own[i]==o);
+ const tg=owned().filter(j=>src.some(sI=>C[sI].nb.has(j)));
+ const t=tg.length?tg[Math.floor(Math.random()*tg.length)]:owned()[0];
+ if(t==null)return;
+ const f=src.find(sI=>C[sI].nb.has(t))??src[0];
+ S.army[o]=Math.max(1,S.army[o]-2);
+ launch(f,t,tg.length?'g':'a',4,C[o].col);
+ news(`⚔️ ${C[o].n} بلافاصله جواب داد و به ${C[t].n} حمله کرد!`);
+}
+function warTick(){
+ Object.keys(S.war).map(Number).filter(k=>alive(k)&&S.army[k]>=8&&k!=M).sort(()=>Math.random()-.5).slice(0,1).forEach(k=>{
+  const src=C.map((_,i)=>i).filter(i=>S.own[i]==k);
+  const targets=owned();
+  if(!targets.length||!src.length)return;
+  const border=targets.filter(j=>src.some(sI=>C[sI].nb.has(j)));
+  const pool=border.length?border:targets;
+  const t=pool.slice().sort((a,b)=>S.army[a]-S.army[b])[0];
+  const adj=src.find(sI=>C[sI].nb.has(t));
+  const ty=adj!=null&&Math.random()<.5?'g':(S.army[k]>25||Math.random()<.4?'m':'a');
+  const f=adj!=null?adj:src[0];
+  const pw=Math.min(8,Math.max(2,Math.round(S.army[k]*(ty=='m'?.09:.07))));
+  S.army[k]=Math.max(1,S.army[k]-Math.ceil(pw/3));
+  launch(f,t,ty,pw,C[k].col,S.cl&&CL.findIndex(q=>q.ci==t&&Math.random()<.4)>=0?CL.findIndex(q=>q.ci==t):null);
+  news(`⚔️ ${C[k].n} به ${C[t].n} حمله ${ty=='m'?'موشکی':ty=='a'?'هوایی':'زمینی'} کرد!`);
+ });
+}
+const TECH=[['موشک بالستیک',150],['پدافند هوایی',120],['پهپاد رزمی',180],['جنگ سایبری',140],['ناوگان نوین',200],['زیردریایی',220],['سامانهٔ ضدموشک',200],['بازدارندگی هسته‌ای',400]];
+const bt=(a,l,g,c)=>`<button data-a="${a}" data-g="${g??''}" class="${c||''}">${l}</button>`,kv=(a,b)=>`<div class="k"><span>${a}</span><b>${b}</b></div>`,fa=n=>Math.round(n).toLocaleString('fa-IR');
+const TABS=[['country','کشور','🏳️'],['army','ارتش','🛡️'],['forces','نیروها','🪖'],['navy','دریایی','⚓'],['war','جنگ','⚔️'],['eco','اقتصاد','🛢️'],['trade','تجارت','🔄'],['build','ساخت','🏗️'],['arms','تسلیحات','🚀'],['intel','اطلاعات','🕵️'],['units','قوای نظامی','🪖'],['res','تحقیقات','🧪'],['city','شهر','🏙️'],['list','کشورها','🗺️'],['choke','تنگه‌ها','🌊'],['ops','عملیات','🕵️'],['dip','دیپلماسی','⚖️']];
+function panel(){const s=sel!=null?C[sel]:null,o=s?own(sel):null;let h='';
+const head=s?`<div class="k"><span>انتخاب‌شده</span><b style="color:var(--g)">${s.n}${o!=sel?' (زیر '+C[o].n+')':''}</b></div>`:'<div class="k"><span>روی یک کشور بزنید</span></div>';
+if(T=='country'){const stg=s?Math.max(1,Math.min(5,Math.ceil(S.army[sel]/Math.max(1,...C.map((_,i)=>S.army[i]))*5))):0;h=`<h3>کشور</h3>`+(s?kv('سطح قدرت','<span style="color:var(--g)">'+'▮'.repeat(stg)+'</span><span style="opacity:.3">'+'▮'.repeat(5-stg)+'</span>')+kv('مالک',C[o].n)+kv('ارتش',fa(S.army[sel]))+kv('تولید ناخالص',fa(s.gdp))+kv('جمعیت (میلیون)',fa(s.pop))+kv('همسایگان',s.nb.size)+kv('منابع','🛢'+res(sel)[0]+' ⛽'+res(sel)[1]+' 🌾'+res(sel)[2])+kv('رابطه با شما',mine(sel)?'—':fa(S.rel[o]))+(mine(sel)?'':kv('بلوک',['الف','ب','ج'][hash(o+77)*3|0]))+(S.war[o]?kv('وضعیت','⚔️ جنگ'):S.pact[o]?kv('وضعیت','🤝 متحد'):''):'<p>یک کشور را روی نقشه لمس کنید.</p>')+kv('قلمرو شما',fa(cnt())+' / '+fa(C.length))}
+if(T=='army'){h=`<h3>ارتش</h3>`+kv('کل لشکرها',fa(owned().reduce((s,i)=>s+S.army[i],0)))+kv('پایگاه هوایی',S.bld.a)+kv('بندر',S.bld.p)+kv('ضریب فناوری','×'+mult().toFixed(2))+'<h3 style="margin-top:10px">جنگ‌های جاری</h3>'+(Object.keys(S.war).filter(k=>alive(+k)).map(k=>kv(C[k].n,'ارتش '+fa(S.army[k]))).join('')||'<p>در صلح هستید.</p>')}
+if(T=='forces'){h=`<h3>نیروها</h3>${head}<div class="b">${bt('rec','+۵ لشکر (۳۰$)',5)}${bt('rec','+۲۰ لشکر (۱۲۰$)',20)}</div>`+kv('ارتش ایران',fa(S.army[M]))}
+if(T=='navy'){h=`<h3>نیروی دریایی</h3>${head}<div class="b">${bt('atkn','🚢 حمله دریایی (۳۵$)','','r')}${bt('bld','⚓ ساخت بندر (۹۰$)','p')}</div>`+kv('بنادر',S.bld.p)+kv('ناوگان آماده',fa((S.bld.p||0)*2+Math.round(S.army[M]/10)))+kv('محاصرهٔ فعال',Object.keys(S.blk||{}).length)+kv('نگهداری ناوگان','$'+fa((S.bld.p||0)*3))}
+if(T=='war'){h=`<h3>جنگ</h3>${head}<div class="b">${bt('atkg','🪖 حمله زمینی (۲۵$)','','r')}${bt('atka','✈️ حمله هوایی (۴۰$)','','r')}${bt('atkm','🚀 موشک‌باران ۶۰$','','r')}${bt('atkd','🛸 پهپاد ۳۰$','','r')}${bt('atks','🔱 زیردریایی ۶۰$','','r')}${bt('war','📢 اعلان جنگ')}${bt('peace','🕊️ پیشنهاد صلح')}</div><p>حمله زمینی فقط از مرز مشترک؛ هوایی و دریایی از هر جا. با سقوط ارتش هدف، کشور تصرف می‌شود.</p>`}
+if(T=='eco'){h=`<h3>اقتصاد</h3>`+kv('خزانه','$'+fa(S.money))+kv('درآمد خالص ماهانه',fa(income()))+kv('قیمت نفت','$'+fa(S.oil))+`<p>نرخ مالیات: ${S.tax}%</p><input type="range" min="5" max="50" value="${S.tax}" data-r="tax">`+`<div class="b">${bt('oil','🛢️ فروش نفت (+'+fa(S.oil*3)+')')}</div><p>مالیات بالا درآمد را بالا و رضایت را پایین می‌آورد.</p>`}
+if(T=='trade'){h=`<h3>تجارت</h3>${head}<div class="b">${bt('trade','🤝 قرارداد تجاری')}${bt('oil','🛢️ فروش نفت')}${bt('oilto','🛢️ ارسال/قطع نفت به کشور انتخاب‌شده')}${bt('ltr','🚚 تجارت زمینی با همسایه')}</div>`+kv('قراردادها',Object.keys(S.trd).length)+kv('مقصد نفت',Object.keys(S.oilTo||{}).length)+kv('مسیرهای زمینی',Object.keys(S.ltr||{}).length)}
+if(T=='build'){h=`<h3>ساخت</h3><div class="b">${bt('bld','🏭 کارخانه ۸۰$ (+۶ درآمد)','f')}${bt('bld','🎖️ پادگان ۶۰$ (+۲ لشکر/ماه)','b')}${bt('bld','✈️ پایگاه هوایی ۱۰۰$','a')}${bt('bld','⚓ بندر ۹۰$','p')}${bt('bld','🌾 مزرعه ۷۰$ (+۱۴ غذا/ماه)','ag')}${bt('bld','🚀 کارخانهٔ تسلیحات ۱۵۰$','w')}${bt('bld','🛡️ پدافند هوایی ۹۰$','ad')}</div>`+kv('کارخانه',S.bld.f)+kv('پادگان',S.bld.b)+kv('پایگاه هوایی',S.bld.a)+kv('بندر',S.bld.p)+kv('مزرعه',S.bld.ag||0)+kv('کارخانهٔ تسلیحات',S.bld.w||0)+kv('پدافند هوایی',S.bld.ad||0)}
+if(T=='res'){h=`<h3>تحقیقات</h3>`+TECH.map((t,k)=>`<div class="b" style="grid-template-columns:1fr">${bt('res',(S.tech[k]?'✅ ':'🧪 ')+t[0]+' ('+t[1]+'$)',k,S.tech[k]?'g':'')}</div>`).join('')+'<p>هر فناوری قدرت حمله را ۱۵٪ بالا می‌برد. پدافند هوایی و ضدموشک خسارت را کم می‌کنند؛ بازدارندگی هسته‌ای جنگ‌افروزی دشمن را کم می‌کند اما روابط جهانی را خراب می‌کند.</p>'}
+if(T=='city'){const c=selC!=null?CL[selC]:null;h='<h3>شهر</h3>'+(c?kv('نام',c.n)+kv('کشور',C[c.ci].n)+kv('مالک',C[S.own[c.ci]].n)+kv('سطح',S.cl[selC])+kv('درآمد ماهانه','+'+S.cl[selC]*1.5)+`<div class="b">${bt('up','⬆️ ارتقا ('+50*S.cl[selC]+'$)')}${mine(c.ci)?'':bt('atkm','🚀 حملهٔ موشکی ۶۰$','','r')}</div>`:'<p>روی یک شهر (نقطهٔ نورانی یا برج) بزنید؛ برای دیدن برج‌ها زوم کنید.</p>')}
+if(T=='list'){h='<h3>کشورها</h3><input id="q" placeholder="جستجو..." style="width:100%;padding:7px;border-radius:7px;background:#0d1626;color:#fff;border:1px solid #2c4263"><div id="cl">'+listHTML('')+'</div>'}
+if(T=='choke'){h='<h3>تنگه‌های راهبردی</h3>'+CK.map((c,i)=>`<div class="k"><span>${S.ck[c[0]]?'🔴':'🟢'} ${c[1]}</span>${bt('selk',i==selK?'✔':'انتخاب',i)}</div>`).join('');if(selK!=null){const c=CK[selK],can=C.some((x,i)=>mine(i)&&c[4].includes(x.id)),cl=S.ck[c[0]];h+=`<h3 style="margin-top:10px">${c[1]}</h3>`+kv('وضعیت',cl?'🔴 بسته':'🟢 باز')+kv('اثر بر نفت','+'+c[5]+'$')+kv('کنترل شما',can?'دارید':'ندارید')+`<div class="b">${cl?bt('openk','🟢 بازگشایی',selK):bt('closek','🔴 بستن تنگه',selK,'r')}</div><p>بستن تنگه قیمت نفت را بالا می‌برد، اقتصاد جهان و خودتان را ضعیف می‌کند، روابط را خراب می‌کند و ناوگان دشمن را به سمتتان می‌فرستد.</p>`}else h+='<p>روی نشانگر تنگه در نقشه بزنید.</p>'}
+if(T=='ops'){h=`<h3>عملیات ویژه</h3>${head}<div class="b">${bt('cyb','🖥️ سایبری ۴۰$')}${bt('sab','🕵️ خرابکاری ۳۰$')}${bt('unr','📢 بی‌ثباتی ۲۵$')}${bt('san',s&&S.sanc[o]?'✅ لغو تحریم':'🚫 تحریم')}${bt('blk',s&&S.blk[o]?'✅ رفع محاصره':'⚓ محاصره')}</div><div class="b">${bt('crash','📉 سقوط بورس ۱۲۰$')}${bt('opec',S.opec>0?'🛢️ اوپک ('+S.opec+' ماه)':'🛢️ کاهش تولید اوپک')}${bt('tar',s&&S.tar[o]?'✅ لغو تعرفه':'🧱 تعرفه')}${bt('pipe','🔥 خط لوله ۵۰$')}</div><p>تحریم و محاصره اقتصاد هدف را ضعیف می‌کنند. محاصره فقط در جنگ ممکن است و ماهی ۳۵$ هزینه دارد.</p>`}
+if(T=='intel'){const lv=Math.min(5,1+Math.floor((S.secBud||0)/20));h=`<h3>اطلاعات و ضدجاسوسی</h3>`+kv('سطح ضدجاسوسی',lv+' / ۵')+`<p>بودجهٔ سازمان امنیت: ${S.secBud||0}٪</p><input type="range" min="0" max="100" value="${S.secBud||0}" data-r="sec" style="width:100%;margin:6px 0"><p>هزینه از مالیات است. بودجهٔ بالاتر حملات سایبری دشمن را کم می‌کند و سطح ضدجاسوسی را بالا می‌برد.</p>`}
+if(T=='units'){h='<h3>قوای نظامی</h3>'+kv('قدرت کل ارتش',fa(S.army[M]))+Object.keys(UNITS).map(k=>kv(UNITS[k][0],fa(k=='msl'?(S.msl||0):k=='bmb'?(S.bmb||0):(S.units[k]||0)))+`<div class="b" style="grid-template-columns:1fr">${bt('buy','+ '+UNITS[k][0]+' ('+UNITS[k][1]+'$)',k)}</div>`).join('')+'<p>هر واحد قدرت ارتش را بالا می‌برد. موشک و بمب‌افکن در تب تسلیحات برای حمله استفاده می‌شوند.</p>'}
+if(T=='arms'){const tgt=s&&!mine(sel)?s:null;h=`<h3>تسلیحات و حمله</h3>`+kv('موشک آماده',fa(S.msl||0))+kv('بمب‌افکن آماده',fa(S.bmb||0))+kv('کارخانهٔ تسلیحات',S.bld.w||0)+kv('پدافند هوایی',S.bld.ad||0)+kv('تعداد در هر حمله',fa(S.q||1))+`<input type="range" min="1" max="20" value="${S.q||1}" data-r="qty" style="width:100%;margin:6px 0">`+(tgt?kv('هدف',tgt.n):'<p>برای حمله، یک کشور دشمن را انتخاب کنید.</p>')+`<div class="b">${bt('strike','🚀 موشک‌باران','m','r')}${bt('strike','🛩️ بمب‌افکن','b','r')}${bt('buyw','🛒 خرید ۶ موشک (۶۰$)')}${bt('sellw','💰 فروش ۶ موشک (+۹۰$)')}</div><p>پدافند هوایی هر موشک را با احتمال منهدم می‌کند. کارخانهٔ تسلیحات نیاز به فناوری موشک دارد.</p>`}
+if(T=='dip'){h=`<h3>دیپلماسی</h3>${head}<div class="b">${bt('imp','💬 بهبود روابط (۲۰$)')}${bt('ally','🤝 پیمان اتحاد')}${bt('war','⚔️ اعلان جنگ','','r')}${bt('peace','🕊️ صلح')}${bt('buyw','🛒 خرید سلاح')}${bt('sellw','💰 فروش سلاح')}</div>`+(s&&!mine(sel)?kv('رابطه',fa(S.rel[o])):'')}
+const pk=T+'|'+sel+'|'+selC+'|'+selK;if(h!==lastP&&(pk!==lastK||Date.now()-lastR>900)){lastP=h;lastK=pk;lastR=Date.now();$('#rp').innerHTML=h}}
+function upd(){if(!S)return;$('#obj').textContent='🎯 هدف: تسلط بر '+fa(Math.ceil(C.length*.5))+' کشور — شما: '+fa(cnt());$('#dt').textContent=new Date(2026,0,1+S.d).toLocaleDateString('fa-IR-u-ca-persian',{day:'numeric',month:'long',year:'numeric'});
+$('#mon').textContent='💰 '+fa(S.money);$('#inc').textContent=(income()>=0?'📈 ':'📉 ')+fa(income());$('#oil').textContent='🛢 '+fa(S.oil+spk())+'$';$('#stb').textContent='⚖ '+fa(S.stab)+'٪';$('#pop').textContent='👥 '+fa(owned().reduce((s,i)=>s+C[i].pop,0))+' م';$('#enr').textContent='⚡ '+fa(S.en??0);$('#fdr').textContent='🌾 '+fa(S.fd??0);
+$('#play').textContent=S.speed?'⏸':'▶';$('#sps').innerHTML=[1,2,3].map(n=>`<span class="sp ${S.speed>=n?'on':''}"></span>`).join('');
+$('#news').innerHTML=S.news.slice(0,3).join('<br>');{const sh=TABS.map(t=>`<div class="${T==t[0]?'on':''}" data-t="${t[0]}"><b>${t[2]}</b>${t[1]}</div>`).join('');if(sh!==lastS){lastS=sh;$('#side').innerHTML=sh}}
+const f=document.activeElement;if(!(f&&(f.type=='range'||f.id=='q')))panel();$('#rp').className=rp?'':'h'}
+function month(){const inc=income();S.money+=inc;S.fd=(S.fd??200)+(S.bld.ag||0)*14;if(S.tech[0])S.msl=(S.msl||0)+(S.bld.w||0)*2;S.bmb=(S.bmb||0)+(S.bld.a||0);Object.keys(S.oilTo||{}).forEach(k=>{if(alive(+k)&&!S.war[k])S.money+=Math.round(S.oil*.6)});S.money+=Object.keys(S.ltr||{}).filter(k=>alive(+k)).length*8;S.oil=Math.max(30,Math.min(160,Math.round(S.oil+(Math.random()-.5)*14)));
+const cc=ckN();if(cc){C.forEach((c,i)=>{if(i!=M&&alive(i))c.gdp=Math.max(c.g0*.6,c.gdp*(1-CFG.econ.chokeBite*cc));S.rel[i]=Math.max(-100,S.rel[i]-3*cc)});if(false){const top=C.map((_,i)=>i).filter(i=>alive(i)&&i!=M).sort((a,b)=>S.army[b]-S.army[a])[0];if(top!=null){const f=C.findIndex((_,i)=>S.own[i]==top);launch(f,M,'n',Math.round(S.army[top]*.15)+2,C[top].col);news(`⚓ ناوگان ${C[top].n} برای بازگشایی تنگه حمله کرد.`)}}C.forEach((c,i)=>{if(false&&i!=M&&alive(i)&&!S.war[i]&&!S.pact[i]&&c.gdp>110&&Math.random()<CFG.econ.chokeWarChance*cc&&!(S.tech[7]&&Math.random()<.7)){S.war[i]=1;news(`⚠️ ${c.n} در واکنش به بسته‌شدن تنگه به شما اعلان جنگ داد!`)}})}
+Object.keys(S.sanc).forEach(k=>{k=+k;if(!alive(k)){delete S.sanc[k];return}C[k].gdp=Math.max(C[k].g0*.5,C[k].gdp*(1-CFG.econ.sanctionBite));S.army[k]=Math.max(2,S.army[k]-1)});
+Object.keys(S.blk).forEach(k=>{k=+k;if(!alive(k)||!S.war[k]||S.money<35){delete S.blk[k];return}S.money-=35;C[k].gdp*=(1-CFG.econ.blockadeBite);S.army[k]=Math.max(2,S.army[k]-1)});
+C.forEach((c,i)=>{if(alive(i)&&!S.sanc[i])c.gdp*=1.002});
+Object.keys(S.war).forEach(k=>{if(alive(+k)&&Math.random()<(S.tech[3]?.05:.1)*(1-(S.secBud||0)/120)){const l=15+Math.floor(Math.random()*25);S.money-=l;news(`🖥️ حملهٔ سایبری از ${C[+k].n}: −${l}$`)}});
+if(false&&!S.coal&&cnt()>=Math.ceil(C.length*CFG.econ.coalitionAt)){S.coal=1;C.map((_,i)=>i).filter(i=>i!=M&&alive(i)&&!S.pact[i]&&S.rel[i]<60&&!S.war[i]).sort((a,b)=>S.army[b]-S.army[a]).slice(0,6).forEach(i=>{S.war[i]=1});news('⚠️ ائتلاف جهانی علیه شما شکل گرفت و اعلان جنگ داد!')}
+S.opec=S.opec||0;if(S.opec>0){S.money+=owned().reduce((s,i)=>s+res(i)[0],0)*3;C.forEach((c,i)=>{if(i!=M&&alive(i)&&res(i)[0]==0)c.gdp=Math.max(c.g0*.6,c.gdp*.99)});S.opec--}
+Object.keys(S.tar||{}).forEach(k=>{k=+k;if(!alive(k)){delete S.tar[k];return}C[k].gdp=Math.max(C[k].g0*.5,C[k].gdp*.99);S.money-=3});
+const og=owned();S.en=(S.en??200)+4+6*S.bld.f+og.reduce((s,i)=>s+res(i)[1]*3,0)-og.reduce((s,i)=>s+S.army[i],0)*.05;S.fd=(S.fd??200)+og.reduce((s,i)=>s+res(i)[2]*5-C[i].pop/10,0);if(S.en<0){S.en=0;S.stab=Math.max(0,S.stab-3);news('⚡ کمبود انرژی؛ ثبات کاهش یافت.')}if(S.fd<0){S.fd=0;S.stab=Math.max(0,S.stab-5);news('🌾 قحطی در کشور!')}
+const w=Object.keys(S.war).filter(k=>alive(+k)).length;S.stab=Math.max(0,Math.min(100,Math.round(S.stab+(68-(S.tax-20)*1.5-w*4+S.bld.f-S.stab)*.35)));
+S.army[M]+=2*S.bld.b+4;C.forEach((c,i)=>{if(i!=M)S.army[i]=Math.min(160,S.army[i]+Math.round(c.gdp/250)+(Math.random()<.4?1:0))});
+if(S.money<0){S.stab=Math.max(0,S.stab-5);news('خزانه منفی است! ثبات کاهش یافت.')}
+const ev=Math.random();if(ev<.12){const q=Q.length?Q[0]:null;news(q?`🌋 زلزله ${q.m} ریشتری — ${q.pl}`:'🌋 زلزله در یکی از استان‌ها؛ هزینه بازسازی ۳۰$');S.money-=30}
+else if(ev<.2){news('🌊 سیل در شمال کشور؛ هزینه بازسازی ۲۰$');S.money-=20}else if(ev<.28){news('🛢️ میدان نفتی جدید کشف شد (+۶۰$)');S.money+=60}else if(ev<.34&&S.stab<55){news('✊ اعتراضات گسترده در شهرها؛ ثبات کاهش یافت');S.stab-=6}
+const al=C.map((_,i)=>i).filter(i=>alive(i)&&i!=M);
+Object.keys(S.war).forEach(k=>{k=+k;if(!alive(k)){delete S.war[k];return}const src=C.map((_,i)=>i).filter(i=>S.own[i]==k),tg=owned().filter(j=>src.some(s=>C[s].nb.has(j)));
+if(false&&tg.length&&S.army[k]>3){/* حملهٔ دشمن به بازیکن در warTick است */const t=tg[Math.floor(Math.random()*tg.length)],f=src.find(s=>C[s].nb.has(t));launch(f,t,'g',Math.round(S.army[k]*.25*(S.pact[k]?0:1)),C[k].col);S.army[k]=Math.max(2,S.army[k]-3)}});
+for(let n=0;n<2;n++){const a=al[Math.floor(Math.random()*al.length)],src=C.map((_,i)=>i).filter(i=>S.own[i]==a);const tg=[];src.forEach(s=>C[s].nb.forEach(j=>{if(S.own[j]!=a&&!mine(j))tg.push([s,j])}));
+if(tg.length&&Math.random()<.5){const[f,t]=Math.random()<.6?tg.reduce((m,x)=>S.army[S.own[x[1]]]<S.army[S.own[m[1]]]?x:m):tg[Math.floor(Math.random()*tg.length)];if(S.army[a]>S.army[S.own[t]]*1.2){launch(f,t,Math.random()<.3?'a':'g',Math.round(S.army[f]*.25+2),C[a].col);S.army[f]=Math.max(2,S.army[f]-2)}}}
+al.forEach(t=>{if(false&&!S.war[t]&&!S.pact[t]&&S.rel[t]<20&&S.army[t]>S.army[M]*1.5&&C[t].nb&&owned().some(j=>C[t].nb.has(j))&&Math.random()<(S.tech[7]?.025:CFG.econ.aiWarChance)||false){S.war[t]=1;news(`⚠️ ${C[t].n} به شما اعلان جنگ داد!`)}});
+Object.keys(S.pact).forEach(a=>{a=+a;if(!alive(a))return;let done=false;Object.keys(S.war).forEach(w=>{w=+w;if(done||!alive(w)||w==a)return;const src=C.map((_,i)=>i).filter(i=>S.own[i]==a),tgt=C.map((_,i)=>i).filter(i=>S.own[i]==w);for(const f of src){const t=tgt.find(j=>C[f].nb.has(j));if(t!=null&&S.army[a]>4){launch(f,t,'g',Math.round(S.army[a]*.2),C[a].col);S.army[a]-=2;news(`متحد شما ${C[a].n} به ${C[w].n} حمله کرد.`);done=true;break}}})});
+Object.keys(S.war).forEach(k=>{k=+k;if(alive(k)&&S.army[k]<C[k].a0*.3&&Math.random()<.5){S.speed=0;if(confirm(`${C[k].n} پیشنهاد صلح داد. می‌پذیرید؟`)){delete S.war[k];S.rel[k]=0;news(`صلح با ${C[k].n} پذیرفته شد.`)}S.speed=1}});
+if(Math.random()<.2)decide();save()}
+function save(){try{localStorage.setItem('wdne',JSON.stringify(S))}catch(e){}fetch('/api/save',{method:'POST',body:JSON.stringify(S)}).catch(()=>0)}
+let acc=0;setInterval(()=>{if(!S||!run||!S.speed)return;acc+=S.speed;if(acc<3)return;acc-=3;S.d++;if(S.d%30==0)month();if(S.d%10==0)warTick();upd()},117);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function fit(){const k=view.k=clamp(view.k,Math.max(cv.width/W,cv.height/H),40);view.x=clamp(view.x,cv.width-W*k,0);view.y=clamp(view.y,cv.height-H*k,0)}
+function zoom(f,x,y){const nk=view.k*f,r=clamp(nk,Math.max(cv.width/W,cv.height/H),40)/view.k;view.x=x-(x-view.x)*r;view.y=y-(y-view.y)*r;view.k*=r;fit()}
+function lay(){rot=innerHeight>innerWidth;const w=rot?innerHeight:innerWidth,h=rot?innerWidth:innerHeight;app.style.width=w+'px';app.style.height=h+'px';app.style.transform=rot?`translateX(${innerWidth}px) rotate(90deg)`:'none';cv.width=w;cv.height=h;if(g3c){g3c.width=w;g3c.height=h}fit()}
+addEventListener('resize',lay);
+const pt=e=>rot?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
+const ptrs=new Map();let moved=0,ld=0;
+cv.onpointerdown=e=>{cam=null;cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,pt(e));moved=0;ld=0};
+cv.onpointermove=e=>{if(!ptrs.has(e.pointerId))return;const o=ptrs.get(e.pointerId),n=pt(e);ptrs.set(e.pointerId,n);
+if(ptrs.size==1){view.x+=n[0]-o[0];view.y+=n[1]-o[1];moved+=Math.abs(n[0]-o[0])+Math.abs(n[1]-o[1]);fit()}
+else{const a=[...ptrs.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(ld)zoom(d/ld,(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2);ld=d;moved=99}};
+cv.onpointerup=e=>{if(ptrs.size==1&&moved<8&&S){const p=ptrs.get(e.pointerId),wx=(p[0]-view.x)/view.k,wy=(p[1]-view.y)/view.k;let ck=-1,bk=26;if(S)CK.forEach((c,j)=>{const[x,y]=P2(c[2],c[3]),d=Math.hypot(x*view.k+view.x-p[0],y*view.k+view.y-p[1]);if(d<bk){bk=d;ck=j}});if(ck>=0){selK=ck;T='choke';rp=true;upd();ptrs.delete(e.pointerId);ld=0;return}let cc=-1,bd=20;CL.forEach((c,j)=>{if(view.k<1.2)return;const d=Math.hypot(c.x*view.k+view.x-p[0],c.y*view.k+view.y-p[1]);if(d<bd){bd=d;cc=j}});if(cc>=0){selC=cc;sel=CL[cc].ci;T='city';upd();ptrs.delete(e.pointerId);ld=0;return}cx.setTransform(1,0,0,1,0,0);let h=null;C.forEach((c,i)=>{if(h==null&&cx.isPointInPath(c.p,wx,wy))h=i});sel=h;selC=null;if(h!=null)T=T=='country'||T=='army'?'country':T;upd()}ptrs.delete(e.pointerId);ld=0};
+cv.onpointercancel=e=>ptrs.delete(e.pointerId);
+cv.addEventListener('wheel',e=>{const p=pt(e);zoom(e.deltaY<0?1.2:1/1.2,p[0],p[1])},{passive:true});
+function home(){view.k=Math.max(3.2,cv.width/W);const c=C[M];view.x=cv.width/2-c.cx*view.k;view.y=cv.height/2-c.cy*view.k;fit()}
+let last=0;function draw(t){requestAnimationFrame(draw);const dt=Math.min(50,t-last);last=t;if(C.length&&fc++%30==0)mmDraw();SH=Math.max(0,SH-dt/500);if(cam){const e=Math.min(.2,dt/400);view.k+=(cam.k-view.k)*e;view.x+=(cv.width/2-cam.x*view.k-view.x)*e*1.5;view.y+=(cv.height/2-cam.y*view.k-view.y)*e*1.5;fit();cam.ttl-=dt;if(cam.ttl<=0)cam=null}LB+=((cam?1:0)-LB)*.08;if(!C.length)return;
+const w=cv.width,h=cv.height,k=view.k;cx.setTransform(1,0,0,1,0,0);const g=cx.createRadialGradient(w/2,h/2,40,w/2,h/2,w*.7);g.addColorStop(0,'#10294a');g.addColorStop(1,'#03060b');cx.fillStyle=g;cx.fillRect(0,0,w,h);
+cx.setTransform(k,0,0,k,view.x+(Math.random()-.5)*SH*8,view.y+(Math.random()-.5)*SH*8);cx.strokeStyle='rgba(120,170,255,.07)';cx.lineWidth=1/k;for(let i=0;i<=36;i++){cx.beginPath();cx.moveTo(i*W/36,0);cx.lineTo(i*W/36,H);cx.stroke()}for(let j=0;j<=18;j++){cx.beginPath();cx.moveTo(0,j*H/18);cx.lineTo(W,j*H/18);cx.stroke()}
+cx.imageSmoothingQuality='low';if(L0)dimg(L0);if(TT)dimg(TT);if(S){C.forEach((c,i)=>{const o=C[S.own[i]];cx.globalAlpha=mode==3?0:mode==0?.26:.45;cx.fillStyle=mode==0?o.col:mode==1?`hsl(${Math.max(0,120-S.army[i]*1.6)},60%,40%)`:`hsl(210,${Math.min(80,c.gdp/8)}%,${25+Math.min(30,c.gdp/20)}%)`;cx.fill(c.p);cx.globalAlpha=1;cx.strokeStyle='rgba(235,245,255,.42)';cx.lineWidth=.8/k;cx.stroke(c.p);if(S.own[i]==M){cx.strokeStyle='rgba(231,182,74,.9)';cx.lineWidth=1.4/k;cx.stroke(c.p)}else if(S.war[S.own[i]]){cx.strokeStyle=`rgba(255,${40+Math.round(40*Math.sin(t/200))},40,.95)`;cx.lineWidth=(1.8+Math.sin(t/200))/k;cx.stroke(c.p)}});
+if(sel!=null){cx.save();cx.shadowColor='#3aa0ff';cx.shadowBlur=30;cx.strokeStyle='#7fd0ff';cx.lineWidth=3.4/k;cx.stroke(C[sel].p);cx.shadowBlur=0;cx.strokeStyle='#fff';cx.lineWidth=1.3/k;cx.stroke(C[sel].p);cx.restore()}
+}
+if(S&&k>1.1){C.forEach((c,i)=>{const m=S.own[i]==M,wr=S.war[S.own[i]];if(!m&&!wr&&i!=sel)return;const p=.5+.5*Math.sin(t/300+i),r=(m?9:7)/k*(1+.4*p);const gr=cx.createRadialGradient(c.cx,c.cy,0,c.cx,c.cy,r*2.2);gr.addColorStop(0,m?'rgba(255,220,120,.95)':wr?'rgba(255,70,70,.95)':'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=gr;cx.beginPath();cx.arc(c.cx,c.cy,r*2.2,0,7);cx.fill()})}
+if(S){const sl=((S.d*15)%360)-180;for(let i=0;i<72;i++){const dd=Math.cos((-180+i*5+2.5-sl)*Math.PI/180),a=Math.max(0,-dd)*.42;if(a>.01){cx.fillStyle=`rgba(2,6,20,${a})`;cx.fillRect(i*W/72,0,W/72+1,H)}}shipsDraw(dt,k)}
+cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='soft-light';const lg=cx.createLinearGradient(0,0,w,h);lg.addColorStop(0,'rgba(255,255,255,.55)');lg.addColorStop(.5,'rgba(128,128,128,.1)');lg.addColorStop(1,'rgba(0,0,0,.6)');cx.fillStyle=lg;cx.fillRect(0,0,w,h);cx.restore();
+if(S&&k>=1.2){cx.save();cx.setTransform(1,0,0,1,0,0);CL.forEach((c,j)=>{const x=c.x*k+view.x,y=c.y*k+view.y;if(x<-30||y<-60||x>w+30||y>h+30)return;const lv=S.cl[j],col=C[S.cown[j]].col,m=S.cown[j]==M,nf=Math.max(0,-Math.cos((c.x/W*360-180-((S.d*15)%360-180))*Math.PI/180));
+if(k<1.9){cx.fillStyle=m?'#ffe08a':'#fff';cx.shadowColor=m?'#ffb300':'#8cf';cx.shadowBlur=8+14*nf;cx.beginPath();cx.arc(x,y,2+lv*.6+nf*1.5,0,7);cx.fill();cx.shadowBlur=0;return}
+const s=Math.min(1.25,.55+k/9);if(nf>.3){cx.fillStyle=`rgba(255,200,100,${nf*.22})`;cx.beginPath();cx.arc(x,y,16*s,0,7);cx.fill()}const tp=(G3ON&&k>=2.6)?(y-(40+lv*6)*.9):cityBlock(x,y,s,lv,j,col,m,nf,k>=2.6);if(k>=2.8&&(m||j==selC))plate(x,tp-6*s,c.n,lv,m);
+if(j==selC){cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.ellipse(x,y+4,16*s,7*s,0,0,7);cx.stroke()}
+if(k>3.5){cx.font='bold 10px Tahoma';cx.textAlign='center';cx.fillStyle='#fff';cx.strokeStyle='#000';cx.lineWidth=3;cx.strokeText(c.n,x,y+16);cx.fillText(c.n,x,y+16)}});cx.restore()}
+if(S){hexOverlay(k,t);sharedBorders(k,t);regions(k);cx.save();cx.setTransform(1,0,0,1,0,0);CK.forEach((c,j)=>{const[wx,wy]=P2(c[2],c[3]),x=wx*k+view.x,y=wy*k+view.y;if(x<-40||y<-40||x>w+40||y>h+40)return;const cl=S.ck[c[0]],p=.5+.5*Math.sin(t/260+j);cx.strokeStyle=cl?`rgba(255,60,60,${.5+.5*p})`:'rgba(90,220,255,.85)';cx.fillStyle=cl?'rgba(255,50,50,.25)':'rgba(40,160,220,.2)';cx.lineWidth=2;cx.beginPath();cx.arc(x,y,9+4*p,0,7);cx.fill();cx.stroke();if(cl){cx.beginPath();cx.moveTo(x-6,y-6);cx.lineTo(x+6,y+6);cx.moveTo(x+6,y-6);cx.lineTo(x-6,y+6);cx.stroke()}if(j==selK){cx.strokeStyle='#fff';cx.beginPath();cx.arc(x,y,17,0,7);cx.stroke()}if(k>1.4){cx.font='bold 11px Tahoma';cx.textAlign='center';cx.lineWidth=3;cx.strokeStyle='rgba(0,0,0,.8)';cx.fillStyle=cl?'#ff8080':'#9ee8ff';cx.strokeText(c[1],x,y-16);cx.fillText(c[1],x,y-16)}});cx.restore()}
+if(S&&k>1.5){cx.save();cx.setTransform(1,0,0,1,0,0);cx.textAlign='center';C.forEach((c,i)=>{const x=c.cx*k+view.x,y=c.cy*k+view.y;if(x<-60||y<-40||x>w+60||y>h+40||(c.b[2]-c.b[0])*k<30)return;const m=mine(i);cx.font='bold 13px Tahoma';cx.lineWidth=3.5;cx.strokeStyle='rgba(0,0,0,.75)';cx.fillStyle=m?'#fff':'#e7eefc';cx.strokeText(c.n,x,y);cx.fillText(c.n,x,y);if(k>2.2){bdg(x,y+8,C[S.own[i]].col,'g',S.army[i],m);if(i==M){if(S.bld.a)bdg(x+54,y+8,C[M].col,'a',S.bld.a*4,m);if(S.bld.p)bdg(x-54,y+8,C[M].col,'n',S.bld.p*3,m)}}});cx.restore()}
+cx.save();cx.setTransform(k,0,0,k,view.x,view.y);U.forEach(u=>{if(u.t>=0&&!(u.ty=='m'||u.ty=='d'))attackLine(u,t,k)});U.forEach(u=>{if(u.t>=0&&mine(u.to)){const c=C[u.to],p=.5+.5*Math.sin(t/110);cx.strokeStyle=`rgba(255,70,60,${.35+.45*p})`;cx.lineWidth=3/k;cx.beginPath();cx.arc(c.cx,c.cy,(34+12*p)/k,0,7);cx.stroke();cx.fillStyle=`rgba(255,40,40,${.08+.08*p})`;cx.fill(c.p)}});cx.restore();
+U=U.filter(u=>{u.t+=dt/1400;if(u.t<0)return true;const t=Math.min(1,u.t),x=u.a[0]+(u.b[0]-u.a[0])*t,y=u.a[1]+(u.b[1]-u.a[1])*t-Math.sin(t*Math.PI)*(u.ty=='a'?22:u.ty=='m'?34:u.ty=='d'?12:8);
+cx.save();cx.shadowColor='#ffb347';cx.shadowBlur=12;cx.strokeStyle='rgba(255,220,120,.7)';if(u.ty!='m'&&u.ty!='d'){cx.setLineDash([5/k,4/k]);cx.lineWidth=2/k;cx.beginPath();cx.moveTo(u.a[0],u.a[1]);cx.lineTo(u.b[0],u.b[1]);cx.stroke()}cx.setLineDash([]);
+if(u.ty=='m'||u.ty=='d')missile(u,x,y,t,k);else ico(u.ty,x,y,Math.atan2(u.b[1]-u.a[1],u.b[0]-u.a[0]),k,u.col);if(u.ty!='n'&&u.ty!='s'&&Math.random()<.5)SM.push({x,y,l:1});cx.restore();
+if(u.t>=1){RG.push({x:u.b[0],y:u.b[1],l:1});SH=1;for(let n=0;n<6;n++)SM.push({x:u.b[0]+(Math.random()-.5)*8,y:u.b[1]+(Math.random()-.5)*8,l:1.4});for(let n=0;n<34;n++)FX.push({x:u.b[0],y:u.b[1],vx:(Math.random()-.5)*3.2,vy:(Math.random()-.5)*3.2-.6,l:1,hot:n%3!=0});for(let n=0;n<8;n++)SM.push({x:u.b[0]+(Math.random()-.5)*10,y:u.b[1]+(Math.random()-.5)*10,l:1,big:1});let dm=u.pw;if(mine(u.to)){dm*=1-.45*S.army[M]/(S.army[M]+60);if(u.ty=='m'&&(S.bld.ad||0)>0&&Math.random()<Math.min(.9,.3*S.bld.ad)){dm=0;FT.push({x:u.b[0],y:u.b[1],s:'🛡️',l:1});news('🛡️ پدافند هوایی یک موشک را منهدم کرد!')}if(S.tech[1]&&'amd'.includes(u.ty))dm*=.75;if(S.tech[6]&&u.ty=='m')dm*=.7;dm=Math.max(1,Math.round(dm))}boom();BF.push({x:u.b[0],y:u.b[1],l:1});FT.push({x:u.b[0],y:u.b[1],s:'-'+dm,l:1});S.army[u.to]-=dm;{const cj=u.city!=null?u.city:(mine(u.to)&&S.own[u.fr]!=M&&Math.random()<.18?CL.findIndex(q=>q.ci==u.to):-1);if(cj>=0&&S.cl[cj]>1&&Math.random()<.5){S.cl[cj]--;news(`🏙️ ${CL[cj].n} آسیب دید (سطح ${S.cl[cj]})`)}}if(S.army[u.to]<=0){const by=S.own[u.fr],rem=CL.map((q,j)=>j).filter(j=>CL[j].ci==u.to&&S.cown[j]==u.to);
+ if(rem.length>=2){let bj=rem[0],bd=1e18;rem.forEach(j=>{const d=Math.hypot(CL[j].x-u.b[0],CL[j].y-u.b[1]);if(d<bd){bd=d;bj=j}});S.cown[bj]=by;S.army[u.to]=Math.max(4,Math.round(C[u.to].a0*.35));capCity(bj,by)}
+ else conquer(u.to,by)}upd();return false}return true});
+RG=RG.filter(r=>{r.l-=dt/900;cx.strokeStyle=`rgba(255,200,120,${r.l})`;cx.lineWidth=3*r.l/k;cx.beginPath();cx.arc(r.x,r.y,Math.max(.5,1-r.l)*40/k*3,0,7);cx.stroke();return r.l>0});
+if(SM.length>250)SM.splice(0,80);SM=SM.filter(m=>{m.l-=dt/(m.big?1800:1200);m.y-=(m.big?.05:.02)*dt/16;const rr=Math.max(.5,(m.big?5:3)+Math.max(0,1-m.l)*(m.big?16:7))/k;cx.fillStyle=`rgba(${m.big?120:200},${m.big?116:200},${m.big?116:200},${Math.max(0,m.l)*(m.big?.32:.4)})`;cx.beginPath();cx.arc(m.x,m.y,rr,0,7);cx.fill();return m.l>0});
+BF=BF.filter(f=>{f.l-=dt/9000;const r=(10+8*(.6+.4*Math.sin(t/60+f.x)))/k,g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,r*2);g.addColorStop(0,`rgba(255,220,120,${f.l})`);g.addColorStop(.4,`rgba(255,90,20,${f.l*.7})`);g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.beginPath();cx.arc(f.x,f.y,r*2,0,7);cx.fill();if(Math.random()<.15)SM.push({x:f.x+(Math.random()-.5)*6,y:f.y,l:1.2});return f.l>0});
+FT=FT.filter(f=>{f.l-=dt/1500;const yy=f.y-(1-f.l)*30/k;cx.font=`bold ${16/k}px Tahoma`;cx.textAlign='center';cx.fillStyle=`rgba(255,80,60,${f.l})`;cx.strokeStyle=`rgba(0,0,0,${f.l})`;cx.lineWidth=3/k;cx.strokeText(f.s,f.x,yy);cx.fillText(f.s,f.x,yy);return f.l>0});
+FX=FX.filter(f=>{f.l-=dt/650;f.vy+=.02;f.x+=f.vx;f.y+=f.vy;f.vx*=.97;f.vy*=.97;const r=(f.hot?2.2:1.4)*(1+(1-f.l)*1.2)/k;cx.fillStyle=f.hot?`rgba(255,${Math.round(190*f.l+40)},${Math.round(60*f.l)},${Math.min(1,f.l*1.2)})`:`rgba(80,80,90,${f.l*.7})`;cx.beginPath();cx.arc(f.x,f.y,r,0,7);cx.fill();return f.l>0});
+Q.forEach(q=>{const[x,y]=P2(q.lo,q.la),r=(q.m*1.6+((t/60)%10))/k;cx.strokeStyle='rgba(255,150,40,.8)';cx.lineWidth=1.5/k;cx.beginPath();cx.arc(x,y,r,0,7);cx.stroke()});
+cx.setTransform(1,0,0,1,0,0);for(let j=0;j<12;j++){const sp=.012+hash(j)*.02,x=((hash(j+1)*(w+500)+t*sp+view.x*.12)%(w+500)+w+500)%(w+500)-250,y=hash(j+2)*h+Math.sin(t/4000+j)*8,r=70+hash(j+3)*130;cx.globalAlpha=.6;cx.drawImage(CS,x-r,y-r,r*2,r*2)}cx.globalAlpha=1
+cx.setTransform(1,0,0,1,0,0);const v=cx.createRadialGradient(w/2,h/2,h*.35,w/2,h/2,w*.65);v.addColorStop(0,'transparent');v.addColorStop(1,'rgba(0,0,0,.6)');cx.fillStyle=v;cx.fillRect(0,0,w,h);if(S&&Object.keys(S.war).length){const wv=cx.createRadialGradient(w/2,h/2,h*.42,w/2,h/2,w*.72);wv.addColorStop(0,'rgba(0,0,0,0)');wv.addColorStop(1,`rgba(170,20,20,${.16+.07*Math.sin(t/300)})`);cx.fillStyle=wv;cx.fillRect(0,0,w,h)}grainFx(t);draw3D(t,k);if(FL>0){cx.fillStyle=`rgba(255,100,50,${FL*.35})`;cx.fillRect(0,0,w,h);FL=Math.max(0,FL-dt/500)}if(LB>.02){cx.fillStyle='#000';cx.fillRect(0,0,w,h*.1*LB);cx.fillRect(0,h-h*.1*LB,w,h*.1*LB)}}
+document.addEventListener('click',e=>{const ee=e.target.closest('button[data-e]');if(ee){cur[2][+ee.dataset.e][1]();$('#ev').style.display='none';S.speed=1;upd();return}const b=e.target.closest('button[data-a]'),t=e.target.closest('[data-t]');if(b){A[b.dataset.a](b.dataset.g);upd();return}if(t){T=t.dataset.t;rp=true;upd()}});
+document.addEventListener('input',e=>{if(e.target.id=='q'){$('#cl').innerHTML=listHTML(e.target.value);return}const r=e.target.dataset.r;if(r){A[r](e.target.value);$('#rp p').textContent='نرخ مالیات: '+S.tax+'%';upd()}});
+$('#play').onclick=()=>{S.speed=S.speed?0:1;upd()};$('#sps').onclick=()=>{S.speed=S.speed%3+1;upd()};
+$('#tg').onclick=()=>{rp=!rp;$('#tg').textContent=rp?'❯':'❮';upd()};$('#hm').onclick=()=>{cam=null;home()};$('#cm').onclick=()=>{camOn=!camOn;cam=null;$('#cm').style.opacity=camOn?1:.4};$('#zi').onclick=()=>zoom(1.5,cv.width/2,cv.height/2);$('#zo').onclick=()=>zoom(1/1.5,cv.width/2,cv.height/2);
+$('#ly').onclick=()=>{mode=(mode+1)%4;$('#ly').textContent=['سیاسی','نظامی','اقتصادی','ماهواره'][mode]};$('#snd').onclick=()=>{mute=!mute;$('#snd').textContent=mute?'🔇':'🔊'};
+$('#inb').onclick=()=>alert(S.news.slice(0,12).join('\n'));$('#mn').onclick=()=>{if(confirm('ذخیره بازی؟'))save();else if(confirm('شروع دوباره؟')){fresh();sel=null;home();upd()}};
+async function begin(load){if(load){let s=null;try{s=await getJ('/api/load',3000)}catch(e){try{s=JSON.parse(localStorage.getItem('wdne'))}catch(e2){}}if(s&&s.N==C.length&&s.cl&&s.cl.length==CL.length)S=s;else fresh()}else fresh();S.sanc=S.sanc||{};S.blk=S.blk||{};S.ck=S.ck||{};S.bld=Object.assign({f:0,b:0,a:0,p:0,w:0,ad:0,ag:0},S.bld||{});S.msl=S.msl||0;S.bmb=S.bmb||0;S.q=S.q||5;S.oilTo=S.oilTo||{};S.ltr=S.ltr||{};S.units=S.units||{};S.cown=S.cown||CL.map(c=>S.own[c.ci]);S.tar=S.tar||{};S.opec=S.opec||0;S.speed=1;run=true;$('#ov').remove();try{(document.documentElement.requestFullscreen||(()=>0)).call(document.documentElement);screen.orientation.lock('landscape').catch(()=>0)}catch(e){}setTimeout(()=>{lay();view.k=0;fit();cam={x:C[M].cx,y:C[M].cy,k:3.4,ttl:5000};cap('جنگ برای نظم نوین جهان — ایران ۲۰۲۶');upd()},300)}
+$('#st').onclick=()=>begin(false);$('#ct').onclick=()=>begin(true);
+async function getJ(u,ms){const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(tm)}}
+async function load(){lay();init3D();let F;try{let j;try{j=await getJ('/api/map',9000);srcName='سرور پایتون'}catch(e){j=await getJ('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',8000);srcName='CDN'}F=topo(j);online=true}catch(e){online=false;F=FB.map(f=>({id:f[0],name:f[1],rings:[[[[f[2],f[3]],[f[4],f[3]],[f[4],f[5]],[f[2],f[5]],[f[2],f[3]]]]],arcs:new Set()}))}
+let MX={};try{MX=await getJ('/api/mods',4000)}catch(e){try{MX=await getJ('mods/countries.json',4000)}catch(e2){}}MOD=MX||{};Object.assign(CFG.econ,MOD.econ||{});(MOD.add||[]).forEach(a=>{if(a&&a.id&&a.rings)F.push({id:+a.id,name:a.name||'?',rings:a.rings.map(r=>[r]),arcs:new Set(),custom:true,ov:a})});(MOD.cities||[]).forEach(c=>RC.push([+c[0],c[1],+c[2],+c[3]]));(MOD.chokepoints||[]).forEach(c=>{if(!CK.some(q=>q[0]==c[0]))CK.push(c)});
+init(F);fresh();$('#ld').textContent='ساخت زمین ماهواره‌ای...';await new Promise(r=>buildTerrain(r));$('#net').textContent=online?'🟢 نقشهٔ واقعی جهان ('+srcName+')':'🔴 آفلاین — نقشه ساده (برای مرزهای واقعی به اینترنت وصل شوید)';$('#ld').textContent=online?'نقشه آماده شد ✓':'حالت آفلاین';home();upd();$('#st').disabled=$('#ct').disabled=false;getJ('/api/status',2000).then(()=>bridge=true).catch(()=>0);
+try{let j;try{j=await getJ('/api/quakes',9000)}catch(e){j=await getJ('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson',9000)}Q=j.features.slice(0,25).map(f=>({lo:f.geometry.coordinates[0],la:f.geometry.coordinates[1],m:f.properties.mag,pl:f.properties.place}));if(Q.length)S.news.unshift(`🌋 ${Q.length} زلزله واقعی در ۲۴ ساعت اخیر روی نقشه (USGS)`)}catch(e){}upd()}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>0);
+load();requestAnimationFrame(draw);
+</script></body></html>
